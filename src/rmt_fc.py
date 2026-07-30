@@ -3,7 +3,6 @@ RMT analysis of REST-meta-MDD AAL-116 functional connectivity.
 Descriptive, accuracy-independent. Marchenko-Pastur separation of signal vs noise,
 within-subject scan-length law, AR(1)-corrected MP, RMT-stability link.
 
-See spec in project CLAUDE.md. This module is the reproducible script saved with the run.
 """
 import os, re, glob, json, time, hashlib, platform
 import numpy as np
@@ -12,10 +11,13 @@ import scipy.io as sio
 from scipy import stats
 
 N_ROI = 116
-DATA_DIR = r"D:\Ph.D\Pavithra Papers\WORK 1\REST-meta-MDD-Phase1-Sharing\Results\ROISignals_FunImgARCWF"
+DATA_DIR = os.environ.get(
+    "MDD_FC_DATA_DIR",
+    os.path.join(os.environ.get("MDD_FC_RESULTS_ROOT", ""), "ROISignals_FunImgARCWF"),
+)
 MASTER_SEED = 20260629
 
-# cohorts defined by exact scan length T (verified in audit)
+# cohorts are defined by exact scan length T
 COHORTS = {"C190": 190, "C230": 230}
 
 # ----------------------------------------------------------------------------

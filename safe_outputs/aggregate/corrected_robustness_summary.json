@@ -1,0 +1,76 @@
+[
+  {
+    "atlas": "Power264",
+    "pipeline": "ROISignals_FunImgARCWF",
+    "cols_0idx": [
+      1569,
+      1833
+    ],
+    "n_skipped": {
+      "C190": 0,
+      "C230": 87
+    },
+    "C190_c_mean": 1.3855220575711125,
+    "C190_naive_signal_mean": 12.610032362459547,
+    "C190_corr99_signal_mean": 6.558252427184466,
+    "C190_corr99_signal_sd": 1.127527172403342,
+    "C190_surr_edge99_mean": 8.88394548638295,
+    "C190_naive_lp_mean": 4.739359858309714,
+    "C190_n_used": 618,
+    "C230_c_mean": 1.1463671336285117,
+    "C230_naive_signal_mean": 13.824707846410684,
+    "C230_corr99_signal_mean": 6.626043405676127,
+    "C230_corr99_signal_sd": 1.235100988973086,
+    "C230_surr_edge99_mean": 7.995135780081646,
+    "C230_naive_lp_mean": 4.2875886675966575,
+    "C230_n_used": 599,
+    "within_first190_signal_corr99": {
+      "n": 200,
+      "median_change": 0.0,
+      "mean_change": -0.485,
+      "ci_lo": -1.0,
+      "ci_hi": 0.0,
+      "p": 7.243928192509426e-16,
+      "frac_dec": 0.47,
+      "frac_inc": 0.05
+    },
+    "within_subsample_n": 200
+  },
+  {
+    "atlas": "AAL116",
+    "pipeline": "ROISignals_FunImgARglobalCWF",
+    "cols_0idx": [
+      0,
+      116
+    ],
+    "n_skipped": {
+      "C190": 0,
+      "C230": 0
+    },
+    "C190_c_mean": 0.6094276954522229,
+    "C190_naive_signal_mean": 9.423948220064725,
+    "C190_corr99_signal_mean": 5.763754045307444,
+    "C190_corr99_signal_sd": 0.83434005269131,
+    "C190_surr_edge99_mean": 5.459523423091635,
+    "C190_naive_lp_mean": 3.1707211683983196,
+    "C190_n_used": 618,
+    "C230_c_mean": 0.503726708074534,
+    "C230_naive_signal_mean": 10.120991253644315,
+    "C230_corr99_signal_mean": 6.075801749271137,
+    "C230_corr99_signal_sd": 0.8578178979484697,
+    "C230_surr_edge99_mean": 5.005657203367199,
+    "C230_naive_lp_mean": 2.923185378839447,
+    "C230_n_used": 686,
+    "within_first190_signal_corr99": {
+      "n": 200,
+      "median_change": -1.0,
+      "mean_change": -0.62,
+      "ci_lo": -1.0,
+      "ci_hi": -1.0,
+      "p": 2.840574763529699e-22,
+      "frac_dec": 0.575,
+      "frac_inc": 0.015
+    },
+    "within_subsample_n": 200
+  }
+]

@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Autocorrelation-Aware Estimation of Resolvable Graph-Spectral Dimensionality in Multi-Site Resting-State fMRI"
+abstract: >-
+  Analysis and figure-generation code for the manuscript of the same title. Estimates an
+  autocorrelation-aware upper edge for the functional-connectivity eigenspectrum from
+  per-ROI Fourier phase-randomized surrogates, with a formal per-surrogate-maximum
+  comparator and the accompanying null controls, planted-rank simulations, effective-DOF,
+  scan-length, and site-versus-diagnosis analyses. Participant-level consortium
+  derivatives are not redistributed.
+type: software
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/pavithra2001-2021/mdd-fc-spectral-gnn-foundation"
+authors:
+  - given-names: Pavithra
+    family-names: "N"
+    affiliation: "School of Advanced Sciences, Vellore Institute of Technology, Vellore, India"
+  - given-names: Jaisankar
+    family-names: "N"
+    affiliation: "School of Computer Science and Engineering, Vellore Institute of Technology, Vellore, India"
+keywords:
+  - functional connectivity
+  - resting-state fMRI
+  - temporal autocorrelation
+  - Marchenko-Pastur law
+  - surrogate data
+  - resolvable spectral dimensionality
+  - random-matrix theory
+  - effective degrees of freedom
+  - multi-site neuroimaging

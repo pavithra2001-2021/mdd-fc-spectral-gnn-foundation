@@ -1,0 +1,9 @@
+Dataset,Pipeline,Atlas,Cohort,Naive_MP,Corrected_99,Corrected_95,Corrected_max
+REST-meta-MDD,non-GSR,AAL-116,C190,7.5 (7-8),4 (4-5),6 (5-7),3 (3-4)
+REST-meta-MDD,non-GSR,AAL-116,C230,8 (7-9),4 (3-5),6 (5-7),3 (3-4)
+REST-meta-MDD,GSR,AAL-116,C190,9 (9-10),6 (5-6),8 (7-8),5 (4-5)
+REST-meta-MDD,GSR,AAL-116,C230,10 (10-11),6 (6-7),8 (7-9),5 (5-6)
+REST-meta-MDD,non-GSR,Power-264,C190,13 (12-14),7 (6-7),10 (10-11),5 (4-6)
+REST-meta-MDD,non-GSR,Power-264,C230,14 (13-15),7 (6-7),11 (10-11),5 (4-6)
+ABIDE-I,non-GSR,AAL-116,pooled,7 (6-8),4 (3-5),6 (4-6),3 (2-4)
+ABIDE-I,GSR,AAL-116,pooled,10 (9-11),6 (5-7),8 (7-9),5 (4-6)

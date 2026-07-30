@@ -1,0 +1,57 @@
+[
+  {
+    "rho": 0.0,
+    "R": 50,
+    "r_planted": 5,
+    "null_fpr": 0.1,
+    "null_mean_K": 0.16,
+    "null_max_K": 4,
+    "sig_recovered_median": 5.0,
+    "sig_recovered_mean": 5.0,
+    "sig_recovered_sd": 0.0
+  },
+  {
+    "rho": 0.2,
+    "R": 50,
+    "r_planted": 5,
+    "null_fpr": 0.18,
+    "null_mean_K": 0.24,
+    "null_max_K": 2,
+    "sig_recovered_median": 5.0,
+    "sig_recovered_mean": 5.0,
+    "sig_recovered_sd": 0.0
+  },
+  {
+    "rho": 0.4,
+    "R": 50,
+    "r_planted": 5,
+    "null_fpr": 0.04,
+    "null_mean_K": 0.1,
+    "null_max_K": 3,
+    "sig_recovered_median": 5.0,
+    "sig_recovered_mean": 5.0,
+    "sig_recovered_sd": 0.0
+  },
+  {
+    "rho": 0.6,
+    "R": 50,
+    "r_planted": 5,
+    "null_fpr": 0.08,
+    "null_mean_K": 0.16,
+    "null_max_K": 5,
+    "sig_recovered_median": 5.0,
+    "sig_recovered_mean": 5.0,
+    "sig_recovered_sd": 0.0
+  },
+  {
+    "rho": 0.8,
+    "R": 50,
+    "r_planted": 5,
+    "null_fpr": 0.02,
+    "null_mean_K": 0.02,
+    "null_max_K": 1,
+    "sig_recovered_median": 5.0,
+    "sig_recovered_mean": 4.98,
+    "sig_recovered_sd": 0.13999999999999999
+  }
+]

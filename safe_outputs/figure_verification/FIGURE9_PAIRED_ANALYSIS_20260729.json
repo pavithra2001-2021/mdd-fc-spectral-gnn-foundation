@@ -1,0 +1,14 @@
+{
+  "definition": "100 * mean_i[(K_naive_i - K_corr_i) / K_naive_i]",
+  "nonGSR_n_total": 641,
+  "nonGSR_n_with_positive_naive": 641,
+  "mean_reduction_percent": 50.356535040622404,
+  "rounded_one_decimal_percent": 50.4,
+  "paired_n": 641,
+  "missing_from_union": 0,
+  "median_GSR_minus_nonGSR": 2.0,
+  "median_difference_bootstrap95": [
+    2.0,
+    2.0
+  ]
+}

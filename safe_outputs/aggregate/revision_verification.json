@@ -1,0 +1,101 @@
+{
+  "phase1_abide_truncation": {
+    "rule": "original T >= 200 (truncate-to-150 requires >=50-sample margin); code TRUNC_ELIGIBLE=200",
+    "n_total": 641,
+    "n_paired": 284,
+    "mean_delta": -0.866,
+    "ci95": [
+      -0.979,
+      -0.754
+    ],
+    "matches_manuscript": true
+  },
+  "phase2_reduction": {
+    "REST_AAL_nonGSR": {
+      "tag": "REST",
+      "mean_naive": 7.71,
+      "mean_corr": 4.19,
+      "median_naive": 8,
+      "median_corr": 4,
+      "reduction_from_means_pct": 45.7,
+      "reduction_from_medians_pct": 50.0,
+      "paired_reduction_mean_pct": 45.9,
+      "paired_reduction_ci": [
+        45.2,
+        46.5
+      ],
+      "paired_reduction_median_pct": 44.4,
+      "relative_overcount_mean_pct": 96.6
+    },
+    "ABIDE_nonGSR": {
+      "tag": "ABIDE",
+      "mean_naive": 7.28,
+      "mean_corr": 3.69,
+      "median_naive": 7,
+      "median_corr": 4,
+      "reduction_from_means_pct": 49.3,
+      "reduction_from_medians_pct": 42.9,
+      "paired_reduction_mean_pct": 50.4,
+      "paired_reduction_ci": [
+        49.4,
+        51.4
+      ],
+      "paired_reduction_median_pct": 50.0,
+      "relative_overcount_mean_pct": 121.4
+    }
+  },
+  "phase3_mixed": {
+    "REST_C190": {
+      "ICC_site": 0.0498,
+      "site_var": 0.0563,
+      "resid_var": 1.0741,
+      "beta_dx": 0.139,
+      "p_dx": 0.0971,
+      "n": 618
+    },
+    "REST_C230": {
+      "ICC_site": 0.0863,
+      "site_var": 0.1212,
+      "resid_var": 1.2841,
+      "beta_dx": 0.157,
+      "p_dx": 0.0737,
+      "n": 686
+    },
+    "REST_pooled": {
+      "ICC_site": 0.0657,
+      "site_var": 0.0833,
+      "resid_var": 1.1847,
+      "beta_dx": 0.149,
+      "p_dx": 0.0143,
+      "n": 1304
+    },
+    "ABIDE_unadj": {
+      "ICC_site": 0.1876,
+      "site_var": 0.366,
+      "resid_var": 1.5844,
+      "beta_dx": 0.138,
+      "p_dx": 0.1721,
+      "n": 641
+    },
+    "ABIDE_adj_age_sex_fd": {
+      "ICC_site": 0.1876,
+      "site_var": 0.366,
+      "resid_var": 1.5844,
+      "beta_dx": 0.151,
+      "p_dx": 0.1387,
+      "n": 641
+    }
+  },
+  "phase6_motion": {
+    "n": 641,
+    "spearman_unadj": -0.211,
+    "p_unadj": 0.0,
+    "spearman_within_site": -0.15,
+    "p_within_site": 0.0001,
+    "mixed_beta_fd": -0.285,
+    "mixed_p_fd": 0.5667,
+    "median_corr99_hi_motion": 3.5,
+    "median_corr99_lo_motion": 4.0,
+    "fd_median": 0.079
+  }
+}

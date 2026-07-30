@@ -1,0 +1,4 @@
+condition,subset,threshold,n,n_positive_naive,mean_reduction_percent,bootstrap95_low,bootstrap95_high
+AAL-116 / non-GSR,C190,corrected 99th percentile,618,618,44.76386028570495,43.8384749015817,45.68561846504808
+Power-264 / non-GSR,C190,corrected 99th percentile,618,618,47.96436034300112,47.37695742095014,48.56170152999643
+AAL-116 / GSR,C190,corrected 99th percentile,618,618,38.589629536231485,37.858643940561414,39.288956223118845

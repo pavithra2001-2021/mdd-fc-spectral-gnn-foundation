@@ -1,12 +1,12 @@
-"""Part 3: calibration of the rank-wise estimator across AR(1) rho.
+"""Calibration of the rank-wise estimator across AR(1) rho.
 Null (pure AR(1) noise): false-positive rate must stay near nominal.
 Signal (r planted latent modes + AR(1) noise): estimator must recover r."""
 import os, sys, json, time
 import numpy as np
-sys.path.insert(0, r"D:\Ph.D\June Paper\code_release")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import novelty_lib as NL
 
-RUN = r"D:\Ph.D\June Paper\RMT_NOVELTY_2026-07-07"
+RUN = os.environ.get("MDD_FC_RUN_DIR", "run")
 T, N, B, R = 190, 116, 200, 50
 RHOS = [0.0, 0.2, 0.4, 0.6, 0.8]
 R_PLANT = 5

@@ -1,0 +1,387 @@
+{
+  "sanity": {
+    "iid_gaussian": {
+      "naive": 0,
+      "corr99": 1,
+      "pass": true
+    },
+    "ar1_noise": {
+      "naive": 6,
+      "corr99": 2,
+      "pass": true
+    },
+    "PASS": true
+  },
+  "pipelines": {
+    "nonGSR": {
+      "qc": {
+        "n_input": 871,
+        "drops": {
+          "nan_inf": 0,
+          "T_lt_min": 207,
+          "zero_var_ge_half": 0
+        },
+        "n_after_drops": 664,
+        "sites_before": 15,
+        "sites_kept": [
+          "NYU",
+          "UM_1",
+          "USM",
+          "PITT",
+          "YALE",
+          "UM_2",
+          "KKI",
+          "OLIN",
+          "LEUVEN_1",
+          "LEUVEN_2",
+          "SDSU",
+          "SBL",
+          "STANFORD"
+        ],
+        "n_sites_kept": 13,
+        "n_final": 641,
+        "site_counts_final": {
+          "NYU": 172,
+          "UM_1": 86,
+          "USM": 67,
+          "PITT": 50,
+          "YALE": 41,
+          "UM_2": 34,
+          "KKI": 29,
+          "OLIN": 28,
+          "LEUVEN_1": 28,
+          "LEUVEN_2": 28,
+          "SDSU": 27,
+          "SBL": 26,
+          "STANFORD": 25
+        },
+        "group_counts_final": {
+          "control": 349,
+          "autism": 292
+        },
+        "nativeT_by_site": {
+          "SDSU": {
+            "n": 27,
+            "T_median": 175.0
+          },
+          "UM_2": {
+            "n": 34,
+            "T_median": 295.0
+          },
+          "CMU": {
+            "n": 11,
+            "T_median": 235.0
+          },
+          "UCLA_2": {
+            "n": 21,
+            "T_median": 115.0
+          },
+          "LEUVEN_1": {
+            "n": 28,
+            "T_median": 245.0
+          },
+          "CALTECH": {
+            "n": 15,
+            "T_median": 145.0
+          },
+          "YALE": {
+            "n": 41,
+            "T_median": 195.0
+          },
+          "KKI": {
+            "n": 33,
+            "T_median": 151.0
+          },
+          "USM": {
+            "n": 67,
+            "T_median": 235.0
+          },
+          "MAX_MUN": {
+            "n": 46,
+            "T_median": 115.0
+          },
+          "LEUVEN_2": {
+            "n": 28,
+            "T_median": 245.0
+          },
+          "SBL": {
+            "n": 26,
+            "T_median": 195.0
+          },
+          "UCLA_1": {
+            "n": 64,
+            "T_median": 115.0
+          },
+          "NYU": {
+            "n": 172,
+            "T_median": 175.0
+          },
+          "TRINITY": {
+            "n": 44,
+            "T_median": 145.0
+          },
+          "OHSU": {
+            "n": 25,
+            "T_median": 77.0
+          },
+          "STANFORD": {
+            "n": 25,
+            "T_median": 235.0
+          },
+          "PITT": {
+            "n": 50,
+            "T_median": 195.0
+          },
+          "OLIN": {
+            "n": 28,
+            "T_median": 205.0
+          },
+          "UM_1": {
+            "n": 86,
+            "T_median": 295.0
+          }
+        }
+      },
+      "claims": {
+        "claim1_small_dim": {
+          "corr99_median": 4.0,
+          "corr99_iqr": [
+            3.0,
+            5.0
+          ],
+          "corr99_mean": 3.689547581903276,
+          "by_group": {
+            "autism": {
+              "median": 4.0,
+              "n": 292
+            },
+            "control": {
+              "median": 4.0,
+              "n": 349
+            }
+          }
+        },
+        "claim2_overcount": {
+          "naive_median": 7.0,
+          "corr99_median": 4.0,
+          "median_reduction": 3.0,
+          "mean_reduction_pct": 49.325048210842084,
+          "wilcoxon_p": 4.109408852107027e-109,
+          "frac_naive_gt_corr": 1.0
+        },
+        "claim3_site_vs_dx": {
+          "eta2_site": 0.1994278687369851,
+          "eta2_dx": 0.0005740804265807693,
+          "autism_median": 4.0,
+          "control_median": 4.0
+        },
+        "claim4_scanlength": {
+          "across_spearman_rho": 0.18808583438798845,
+          "across_spearman_p": 1.6225169850135885e-06,
+          "within_n": 284,
+          "within_full_median": 4.0,
+          "within_trunc_median": 3.0,
+          "within_median_change_trunc_minus_full": -1.0,
+          "within_wilcoxon_p": 2.9296244187129434e-28,
+          "within_frac_fewer": 0.6373239436619719
+        }
+      },
+      "verdict": {
+        "claim1_small_dim": "REPLICATED",
+        "claim2_overcount": "REPLICATED",
+        "claim3_site_gt_dx": "REPLICATED",
+        "claim4_scanlength_across": "REPLICATED",
+        "claim4_scanlength_within": "REPLICATED"
+      }
+    },
+    "GSR": {
+      "qc": {
+        "n_input": 871,
+        "drops": {
+          "nan_inf": 0,
+          "T_lt_min": 207,
+          "zero_var_ge_half": 0
+        },
+        "n_after_drops": 664,
+        "sites_before": 15,
+        "sites_kept": [
+          "NYU",
+          "UM_1",
+          "USM",
+          "PITT",
+          "YALE",
+          "UM_2",
+          "KKI",
+          "OLIN",
+          "LEUVEN_1",
+          "LEUVEN_2",
+          "SDSU",
+          "SBL",
+          "STANFORD"
+        ],
+        "n_sites_kept": 13,
+        "n_final": 641,
+        "site_counts_final": {
+          "NYU": 172,
+          "UM_1": 86,
+          "USM": 67,
+          "PITT": 50,
+          "YALE": 41,
+          "UM_2": 34,
+          "KKI": 29,
+          "OLIN": 28,
+          "LEUVEN_1": 28,
+          "LEUVEN_2": 28,
+          "SDSU": 27,
+          "SBL": 26,
+          "STANFORD": 25
+        },
+        "group_counts_final": {
+          "control": 349,
+          "autism": 292
+        },
+        "nativeT_by_site": {
+          "SDSU": {
+            "n": 27,
+            "T_median": 175.0
+          },
+          "UM_2": {
+            "n": 34,
+            "T_median": 295.0
+          },
+          "CMU": {
+            "n": 11,
+            "T_median": 235.0
+          },
+          "UCLA_2": {
+            "n": 21,
+            "T_median": 115.0
+          },
+          "LEUVEN_1": {
+            "n": 28,
+            "T_median": 245.0
+          },
+          "CALTECH": {
+            "n": 15,
+            "T_median": 145.0
+          },
+          "YALE": {
+            "n": 41,
+            "T_median": 195.0
+          },
+          "KKI": {
+            "n": 33,
+            "T_median": 151.0
+          },
+          "USM": {
+            "n": 67,
+            "T_median": 235.0
+          },
+          "MAX_MUN": {
+            "n": 46,
+            "T_median": 115.0
+          },
+          "LEUVEN_2": {
+            "n": 28,
+            "T_median": 245.0
+          },
+          "SBL": {
+            "n": 26,
+            "T_median": 195.0
+          },
+          "UCLA_1": {
+            "n": 64,
+            "T_median": 115.0
+          },
+          "NYU": {
+            "n": 172,
+            "T_median": 175.0
+          },
+          "TRINITY": {
+            "n": 44,
+            "T_median": 145.0
+          },
+          "OHSU": {
+            "n": 25,
+            "T_median": 77.0
+          },
+          "STANFORD": {
+            "n": 25,
+            "T_median": 235.0
+          },
+          "PITT": {
+            "n": 50,
+            "T_median": 195.0
+          },
+          "OLIN": {
+            "n": 28,
+            "T_median": 205.0
+          },
+          "UM_1": {
+            "n": 86,
+            "T_median": 295.0
+          }
+        }
+      },
+      "claims": {
+        "claim1_small_dim": {
+          "corr99_median": 6.0,
+          "corr99_iqr": [
+            5.0,
+            7.0
+          ],
+          "corr99_mean": 6.057722308892355,
+          "by_group": {
+            "autism": {
+              "median": 6.0,
+              "n": 292
+            },
+            "control": {
+              "median": 6.0,
+              "n": 349
+            }
+          }
+        },
+        "claim2_overcount": {
+          "naive_median": 10.0,
+          "corr99_median": 6.0,
+          "median_reduction": 4.0,
+          "mean_reduction_pct": 40.19713537655937,
+          "wilcoxon_p": 3.711373523001285e-109,
+          "frac_naive_gt_corr": 1.0
+        },
+        "claim3_site_vs_dx": {
+          "eta2_site": 0.43592175818548523,
+          "eta2_dx": 0.0011646137646488944,
+          "autism_median": 6.0,
+          "control_median": 6.0
+        },
+        "claim4_scanlength": {
+          "across_spearman_rho": 0.4547416409852607,
+          "across_spearman_p": 4.934288029373678e-34,
+          "within_n": 284,
+          "within_full_median": 7.0,
+          "within_trunc_median": 5.0,
+          "within_median_change_trunc_minus_full": -2.0,
+          "within_wilcoxon_p": 6.576749822832641e-44,
+          "within_frac_fewer": 0.8697183098591549
+        }
+      },
+      "verdict": {
+        "claim1_small_dim": "REPLICATED",
+        "claim2_overcount": "REPLICATED",
+        "claim3_site_gt_dx": "REPLICATED",
+        "claim4_scanlength_across": "REPLICATED",
+        "claim4_scanlength_within": "REPLICATED"
+      }
+    }
+  },
+  "MDD_reference": {
+    "corr99_median": 4,
+    "naive_median": 8,
+    "overcount_pct": 45,
+    "eta2_site": 0.09,
+    "eta2_dx": 0.006,
+    "scanlength": "count decreases at shorter T (edge up)"
+  }
+}

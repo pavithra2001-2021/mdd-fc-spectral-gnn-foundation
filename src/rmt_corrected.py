@@ -13,7 +13,7 @@ import numpy as np
 import scipy.io as sio
 import rmt_fc as R
 
-RESULTS_ROOT = r"D:\Ph.D\Pavithra Papers\WORK 1\REST-meta-MDD-Phase1-Sharing\Results"
+RESULTS_ROOT = os.environ.get("MDD_FC_RESULTS_ROOT", "")
 PIPELINES = {"nonGSR": "ROISignals_FunImgARCWF", "GSR": "ROISignals_FunImgARglobalCWF"}
 ATLASES = {"AAL116": (0, 116), "Power264": (1569, 1833)}   # verified column ranges
 B_SURR = 100

@@ -1,10 +1,10 @@
-"""Part 4: 2-panel figure (eff-DOF bridge + calibration) and Methods/Results draft + verdict."""
+"""Two-panel figure combining the effective-DOF bridge and the calibration grid."""
 import os, json, numpy as np, pandas as pd
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from scipy.stats import spearmanr
 
-RUN = r"D:\Ph.D\June Paper\RMT_NOVELTY_2026-07-07"
+RUN = os.environ.get("MDD_FC_RUN_DIR", "run")
 RES = os.path.join(RUN, "01_results"); FIG = os.path.join(RUN, "02_figs")
 plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Arial", "DejaVu Sans"],
                      "axes.spines.top": False, "axes.spines.right": False,

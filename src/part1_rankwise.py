@@ -1,18 +1,32 @@
-"""Part 1: rank-wise calibrated estimator (K_FDR, K_FWER) vs pooled-99th, across AAL/Power/GSR.
+"""Rank-wise calibrated estimator (K_FDR, K_FWER) against the pooled 99th percentile,
+across AAL-116, Power-264, and the GSR pipeline.
 Deterministic subsample per condition; B=200 phase-randomized surrogates; incremental CSV."""
 import os, re, sys, csv, time, json
 import numpy as np, pandas as pd
-sys.path.insert(0, r"D:\Ph.D\June Paper\code_release")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import rmt_corrected as RC
 import novelty_lib as NL
 
-RUN = r"D:\Ph.D\June Paper\RMT_NOVELTY_2026-07-07"
-CORR = r"D:\Ph.D\June Paper\RMT_FC_CORRECTED_2026-06-29_1634\01_results"
+RUN = os.environ.get("MDD_FC_RUN_DIR", "run")
+CORR = os.environ.get("MDD_FC_CORR_DIR", os.path.join(RUN, "01_results"))
 OUT = os.path.join(RUN, "01_results", "part1_rankwise_per_subject.csv")
 B = 200; N_SUB = 300; SEED = NL.SEED
 CONDS = [("AAL116", "nonGSR", "corrected_per_subject_AAL_nonGSR.csv"),
          ("Power264", "nonGSR", "corrected_per_subject_Power264_nonGSR.csv"),
          ("AAL116", "GSR", "corrected_per_subject_AAL116_GSR.csv")]
+# Reconstructed from the locked 900-row output and the original source-row order.
+# These explicit condition seeds replace Python's process-salted hash() so the
+# archived 300-participant selection can be reproduced across Python sessions.
+# The legacy per-participant surrogate seed below also used hash(subj), but the
+# original PYTHONHASHSEED was not recorded. Therefore the locked 900-row CSV is
+# authoritative for the published comparator values; the selection is exactly
+# reproducible, whereas the original surrogate draws are not bit-reconstructible
+# from the retained environment record and must not be silently overwritten.
+CONDITION_SEEDS = {
+    ("AAL116", "nonGSR"): 20271063,
+    ("Power264", "nonGSR"): 20308698,
+    ("AAL116", "GSR"): 20352861,
+}
 
 def subj_of(f):
     m = re.match(r"ROISignals_(S\d+-\d+-\d+)", os.path.basename(f)); return m.group(1) if m else None
@@ -37,7 +51,7 @@ def main():
     for atlas, pipe, csvf in CONDS:
         cols = RC.ATLASES[atlas]; df = pd.read_csv(os.path.join(CORR, csvf))
         fmap = filemap(pipe)
-        rng = np.random.default_rng(NL.SEED + hash((atlas, pipe)) % 100000)
+        rng = np.random.default_rng(CONDITION_SEEDS[(atlas, pipe)])
         idx = np.sort(rng.choice(len(df), size=min(N_SUB, len(df)), replace=False))
         sub = df.iloc[idx]; n = 0
         for _, r in sub.iterrows():

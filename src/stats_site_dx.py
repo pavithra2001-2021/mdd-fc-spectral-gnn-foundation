@@ -1,7 +1,8 @@
 import numpy as np, pandas as pd, json, warnings, time
 warnings.filterwarnings("ignore")
 import statsmodels.formula.api as smf
-BASE="/sessions/brave-amazing-clarke/mnt/June Paper"
+import os
+BASE = os.environ.get("MDD_FC_CORR_DIR", os.path.join("run", "01_results"))
 rng=np.random.default_rng(20260629)
 t0=time.time()
 
@@ -77,5 +78,7 @@ out["ABIDE_site_vs_diag"]=dict(n=int(len(a)),n_cov=int(len(ac)),n_sites=es_s["k"
     diag_beta_adj=round(float(mmc.params[dcc]),4),diag_p_adj=round(float(mmc.pvalues[dcc]),4),
     diag_perm_p=round(pp,4),motion_p=round(float(mmc.pvalues["func_mean_fd"]),4),age_p=round(float(mmc.pvalues["AGE_AT_SCAN"]),4))
 out["_runtime_s"]=round(time.time()-t0,1)
-json.dump(out, open("/sessions/brave-amazing-clarke/mnt/outputs/revision/stats_site_dx.json","w"), indent=2)
+_out_dir = os.environ.get("MDD_FC_RUN_DIR", "run")
+os.makedirs(_out_dir, exist_ok=True)
+json.dump(out, open(os.path.join(_out_dir, "stats_site_dx.json"), "w"), indent=2)
 print("DONE", out["_runtime_s"])

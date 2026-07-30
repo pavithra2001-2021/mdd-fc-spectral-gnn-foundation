@@ -1,0 +1,78 @@
+{
+  "Table3_REST_cohort_split": {
+    "C190": {
+      "naive": "7 (7-8)",
+      "corr99": "4 (4-5)",
+      "corr95": "6 (5-7)",
+      "corrmax": "3 (3-4)",
+      "n": 618
+    },
+    "C230": {
+      "naive": "8 (7-9)",
+      "corr99": "4 (3-5)",
+      "corr95": "6 (5-7)",
+      "corrmax": "3 (3-4)",
+      "n": 686
+    }
+  },
+  "REST_site_vs_diag": {
+    "C190": {
+      "n": 618,
+      "n_sites": 8,
+      "eta2_site": 0.0539,
+      "omega2_site": 0.043,
+      "eps2_site": 0.0431,
+      "eta2_diag": 0.0062,
+      "omega2_diag": 0.0046,
+      "ICC_site": 0.0,
+      "diag_beta": -0.1329,
+      "diag_p_mixed": 0.1111,
+      "diag_perm_p": 0.0715
+    },
+    "C230": {
+      "n": 686,
+      "n_sites": 7,
+      "eta2_site": 0.0908,
+      "omega2_site": 0.0827,
+      "eps2_site": 0.0828,
+      "eta2_diag": 0.0065,
+      "omega2_diag": 0.005,
+      "ICC_site": 0.0,
+      "diag_beta": -0.1507,
+      "diag_p_mixed": 0.0855,
+      "diag_perm_p": 0.0495
+    },
+    "POOLED": {
+      "n": 1304,
+      "n_sites": 15,
+      "eta2_site": 0.0761,
+      "omega2_site": 0.0661,
+      "eps2_site": 0.0661,
+      "eta2_diag": 0.0065,
+      "omega2_diag": 0.0057,
+      "ICC_site": 0.0,
+      "diag_beta": -0.1421,
+      "diag_p_mixed": 0.0192,
+      "diag_perm_p": 0.011
+    }
+  },
+  "ABIDE_site_vs_diag": {
+    "n": 641,
+    "n_cov": 641,
+    "n_sites": 13,
+    "eta2_site": 0.1994,
+    "omega2_site": 0.1839,
+    "eps2_site": 0.1841,
+    "eta2_diag": 0.0006,
+    "omega2_diag": -0.001,
+    "ICC_site": 0.1876,
+    "diag_beta": -0.1455,
+    "diag_p_mixed": 0.146,
+    "diag_beta_adj": -0.1555,
+    "diag_p_adj": 0.1235,
+    "diag_perm_p": 0.6057,
+    "motion_p": 0.6077,
+    "age_p": 0.3407
+  },
+  "_runtime_s": 0.8
+}

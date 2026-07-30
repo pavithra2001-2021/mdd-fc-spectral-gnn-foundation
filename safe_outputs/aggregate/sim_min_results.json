@@ -1,0 +1,157 @@
+{
+ "grid": [
+  {
+   "T": 190,
+   "N": 116,
+   "rho": 0.0,
+   "k_true": 0,
+   "B": 40,
+   "R": 12,
+   "naive": 0.08,
+   "corr99": 1.25,
+   "corr95": 6.0,
+   "corrmax": 0.08,
+   "naive_bias": 0.08,
+   "corr99_bias": 1.25,
+   "corr99_exact": 0.0,
+   "block": "noise"
+  },
+  {
+   "T": 190,
+   "N": 116,
+   "rho": 0.4,
+   "k_true": 0,
+   "B": 40,
+   "R": 12,
+   "naive": 3.75,
+   "corr99": 0.92,
+   "corr95": 5.75,
+   "corrmax": 0.0,
+   "naive_bias": 3.75,
+   "corr99_bias": 0.92,
+   "corr99_exact": 0.17,
+   "block": "noise"
+  },
+  {
+   "T": 190,
+   "N": 116,
+   "rho": 0.6,
+   "k_true": 0,
+   "B": 40,
+   "R": 12,
+   "naive": 8.25,
+   "corr99": 1.25,
+   "corr95": 6.0,
+   "corrmax": 0.08,
+   "naive_bias": 8.25,
+   "corr99_bias": 1.25,
+   "corr99_exact": 0.08,
+   "block": "noise"
+  },
+  {
+   "T": 190,
+   "N": 116,
+   "rho": 0.8,
+   "k_true": 0,
+   "B": 40,
+   "R": 12,
+   "naive": 11.58,
+   "corr99": 1.17,
+   "corr95": 6.17,
+   "corrmax": 0.0,
+   "naive_bias": 11.58,
+   "corr99_bias": 1.17,
+   "corr99_exact": 0.0,
+   "block": "noise"
+  },
+  {
+   "T": 190,
+   "N": 264,
+   "rho": 0.6,
+   "k_true": 0,
+   "B": 40,
+   "R": 12,
+   "naive": 15.83,
+   "corr99": 2.83,
+   "corr95": 13.58,
+   "corrmax": 0.08,
+   "naive_bias": 15.83,
+   "corr99_bias": 2.83,
+   "corr99_exact": 0.0,
+   "block": "noise"
+  },
+  {
+   "T": 230,
+   "N": 116,
+   "rho": 0.6,
+   "k_true": 0,
+   "B": 40,
+   "R": 12,
+   "naive": 8.83,
+   "corr99": 1.08,
+   "corr95": 5.83,
+   "corrmax": 0.0,
+   "naive_bias": 8.83,
+   "corr99_bias": 1.08,
+   "corr99_exact": 0.08,
+   "block": "noise"
+  },
+  {
+   "T": 190,
+   "N": 116,
+   "rho": 0.6,
+   "k_true": 3,
+   "B": 40,
+   "R": 12,
+   "naive": 8.58,
+   "corr99": 1.08,
+   "corr95": 5.92,
+   "corrmax": 0.08,
+   "naive_bias": 5.58,
+   "corr99_bias": -1.92,
+   "corr99_exact": 0.0,
+   "block": "signal"
+  },
+  {
+   "T": 190,
+   "N": 116,
+   "rho": 0.6,
+   "k_true": 5,
+   "B": 40,
+   "R": 12,
+   "naive": 8.42,
+   "corr99": 1.33,
+   "corr95": 5.58,
+   "corrmax": 0.08,
+   "naive_bias": 3.42,
+   "corr99_bias": -3.67,
+   "corr99_exact": 0.0,
+   "block": "signal"
+  }
+ ],
+ "bsens": [
+  {
+   "B": 20,
+   "corr99": 1.17,
+   "naive": 8.25
+  },
+  {
+   "B": 50,
+   "corr99": 1.25,
+   "naive": 8.5
+  },
+  {
+   "B": 100,
+   "corr99": 1.08,
+   "naive": 8.5
+  },
+  {
+   "B": 200,
+   "corr99": 1.17,
+   "naive": 8.17
+  }
+ ],
+ "R": 12,
+ "seed": 20260629,
+ "runtime_s": 38.9
+}

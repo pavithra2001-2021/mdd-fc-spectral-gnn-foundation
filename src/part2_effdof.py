@@ -1,13 +1,14 @@
-"""Part 2: effective-DOF bridge. T_eff from corrected edge vs xDF-style T_eff from ROI ACF."""
+"""Effective-DOF bridge: T_eff implied by the corrected edge against an xDF-style T_eff
+derived from each ROI's autocorrelation function."""
 import os, re, sys, time, json
 import numpy as np, pandas as pd
-sys.path.insert(0, r"D:\Ph.D\June Paper\code_release")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import rmt_corrected as RC
 import novelty_lib as NL
 from scipy.stats import spearmanr
 
-RUN = r"D:\Ph.D\June Paper\RMT_NOVELTY_2026-07-07"
-CORR = r"D:\Ph.D\June Paper\RMT_FC_CORRECTED_2026-06-29_1634\01_results"
+RUN = os.environ.get("MDD_FC_RUN_DIR", "run")
+CORR = os.environ.get("MDD_FC_CORR_DIR", os.path.join(RUN, "01_results"))
 CONDS = [("AAL116", "nonGSR", "corrected_per_subject_AAL_nonGSR.csv"),
          ("Power264", "nonGSR", "corrected_per_subject_Power264_nonGSR.csv"),
          ("AAL116", "GSR", "corrected_per_subject_AAL116_GSR.csv")]

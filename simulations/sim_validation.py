@@ -1,6 +1,8 @@
 import numpy as np, json, time, os, sys
 SEED=20260629; TIME_BUDGET=36.0; t0=time.time()
-OUT="/sessions/brave-amazing-clarke/mnt/outputs/revision/sim_results.jsonl"
+OUT = os.environ.get("MDD_FC_SIM_OUT",
+                     os.path.join("run", "simulations", "sim_results.jsonl"))
+os.makedirs(os.path.dirname(OUT), exist_ok=True)
 def phase_randomize(x,rng):
     T,N=x.shape;Xf=np.fft.rfft(x,axis=0);amp=np.abs(Xf);nf=Xf.shape[0]
     ph=rng.uniform(0,2*np.pi,size=(nf,N));ph[0]=0.0

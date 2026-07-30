@@ -1,0 +1,6 @@
+rho,method,numerator_replicates_with_K_FDR_at_least_1,denominator_replicates,false_positive_rate,wilson95_low,wilson95_high,planted_rank,recovered_mean,recovered_sd,recovered_median
+0.0,"Gaussian-tail rankwise BH (K_FDR), q=0.05",5,50,0.1,0.04347576493189041,0.21360231437479654,5,5.0,0.0,5.0
+0.2,"Gaussian-tail rankwise BH (K_FDR), q=0.05",9,50,0.18,0.09770192670234178,0.30796053674300783,5,5.0,0.0,5.0
+0.4,"Gaussian-tail rankwise BH (K_FDR), q=0.05",2,50,0.04,0.011038884327619805,0.1346009068750702,5,5.0,0.0,5.0
+0.6,"Gaussian-tail rankwise BH (K_FDR), q=0.05",4,50,0.08,0.03154951408859298,0.18838246918342838,5,5.0,0.0,5.0
+0.8,"Gaussian-tail rankwise BH (K_FDR), q=0.05",1,50,0.02,0.003539259271646236,0.10495443589637815,5,4.98,0.1399999999999999,5.0

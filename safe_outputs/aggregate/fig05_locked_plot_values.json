@@ -1,0 +1,26 @@
+{
+  "provenance": "Panels A and corrected summaries are copied from saved R=100 JSON outputs. Panel B naive summaries and Panel C naive summaries were recovered from the exact vector bar/error coordinates in the approved Fig05_simulation_ieee.pdf to avoid rerunning the surrogate simulation.",
+  "R": 100,
+  "seed": 20260629,
+  "panel_a": {
+    "rho": [0.0, 0.4, 0.6, 0.8],
+    "naive_mean": [0.06, 3.73, 8.48, 11.93],
+    "naive_sd": [0.24, 0.60, 0.61, 0.61],
+    "corrected_mean": [1.17, 1.18, 1.25, 1.21],
+    "corrected_sd": [0.57, 0.59, 0.50, 0.48]
+  },
+  "panel_b": {
+    "planted_rank": [3, 5],
+    "corrected_mean": [3.02, 4.70],
+    "corrected_sd": [0.14, 0.46],
+    "naive_mean": [7.04, 6.89],
+    "naive_sd": [0.71, 0.67]
+  },
+  "panel_c": {
+    "B": [20, 50, 100, 200],
+    "naive_mean": [8.48, 8.34, 8.38, 8.41],
+    "naive_sd": [0.61, 0.65, 0.68, 0.60],
+    "corrected_mean": [1.26, 1.22, 1.19, 1.22],
+    "corrected_sd": [0.63, 0.50, 0.54, 0.58]
+  }
+}

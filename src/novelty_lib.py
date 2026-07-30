@@ -1,6 +1,6 @@
-"""Rank-wise calibrated RMT estimator + effective-DOF bridge. Reuses code_release/rmt_corrected."""
-import sys, numpy as np
-sys.path.insert(0, r"D:\Ph.D\June Paper\code_release")
+"""Rank-wise calibrated RMT estimator and the effective-DOF bridge, built on rmt_corrected."""
+import os, sys, numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import rmt_corrected as RC
 from scipy import stats
 
