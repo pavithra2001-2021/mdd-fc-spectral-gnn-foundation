@@ -377,11 +377,14 @@
     }
   },
   "MDD_reference": {
+    "cohort_n": 1256,
+    "sites": 14,
     "corr99_median": 4,
     "naive_median": 8,
-    "overcount_pct": 45,
-    "eta2_site": 0.09,
-    "eta2_dx": 0.006,
-    "scanlength": "count decreases at shorter T (edge up)"
+    "overcount_pct": 46.1,
+    "eta2_site": 0.077,
+    "eta2_dx": 0.0071,
+    "scanlength": "count decreases at shorter T (edge up)",
+    "site_policy": "S4 excluded; S14 retained"
   }
 }

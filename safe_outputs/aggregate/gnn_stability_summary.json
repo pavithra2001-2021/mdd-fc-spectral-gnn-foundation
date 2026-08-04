@@ -1,77 +1,77 @@
 {
   "overall": {
-    "n": 1304,
+    "n": 1256,
     "median_reliable_k": 4.0,
-    "instab_below_median": 0.009717302130194212,
+    "instab_below_median": 0.0097117816696096,
     "instab_below_iqr": [
-      0.008850249665682835,
-      0.010675956482797051
+      0.008848917832393374,
+      0.010673717169495
     ],
-    "instab_above_median": 0.013966627977710831,
+    "instab_above_median": 0.013958380224670199,
     "instab_above_iqr": [
-      0.01274967806017452,
-      0.01550226626349519
+      0.01274802345157755,
+      0.0154561427226426
     ],
-    "below_vs_above_wilcoxon_p": 9.092185426701863e-213,
-    "frac_below_lt_above": 0.9923312883435583,
-    "lip_full_median": 0.00922782351854575,
-    "sharp_full_median": 0.21405469568865648,
-    "lip_vs_sharp_wilcoxon_p": 9.012473485337257e-215,
+    "below_vs_above_wilcoxon_p": 4.869970879444217e-206,
+    "frac_below_lt_above": 0.9928343949044586,
+    "lip_full_median": 0.0092268058830953,
+    "sharp_full_median": 0.21427519212125268,
+    "lip_vs_sharp_wilcoxon_p": 6.029340275184368e-207,
     "frac_lip_lt_sharp": 1.0,
-    "davis_kahan_spearman_rho": 0.18681361780160163,
-    "davis_kahan_spearman_p": 1.0499050326660288e-11,
-    "boot_below_median": 0.08521381554042332,
-    "boot_above_median": 0.09330205517376441,
-    "boot_below_vs_above_wilcoxon_p": 1.7511732997405177e-197
+    "davis_kahan_spearman_rho": 0.19423813645892235,
+    "davis_kahan_spearman_p": 3.8333790775412106e-12,
+    "boot_below_median": 0.08510972761539275,
+    "boot_above_median": 0.09319385590468145,
+    "boot_below_vs_above_wilcoxon_p": 1.0749478376656973e-189
   },
   "C190": {
-    "n": 618,
+    "n": 570,
     "median_reliable_k": 4.0,
-    "instab_below_median": 0.00980194238635499,
+    "instab_below_median": 0.009779040833706,
     "instab_below_iqr": [
-      0.0089080921523026,
-      0.010641023113636853
+      0.008908092152302574,
+      0.010613080109002825
     ],
-    "instab_above_median": 0.01387564075206181,
+    "instab_above_median": 0.01383628572071315,
     "instab_above_iqr": [
-      0.012700583836052506,
-      0.01538924648480986
+      0.012681352626711075,
+      0.015264276696511226
     ],
-    "below_vs_above_wilcoxon_p": 3.315117932747318e-101,
-    "frac_below_lt_above": 0.9902912621359223,
-    "lip_full_median": 0.0092321951023059,
-    "sharp_full_median": 0.2131059444855061,
-    "lip_vs_sharp_wilcoxon_p": 6.897598524774848e-103,
+    "below_vs_above_wilcoxon_p": 1.785281744825774e-94,
+    "frac_below_lt_above": 0.9912280701754386,
+    "lip_full_median": 0.00922782351854575,
+    "sharp_full_median": 0.2133275788134229,
+    "lip_vs_sharp_wilcoxon_p": 4.714854301753129e-95,
     "frac_lip_lt_sharp": 1.0,
-    "davis_kahan_spearman_rho": 0.134141434344426,
-    "davis_kahan_spearman_p": 0.0008285626983456785,
-    "boot_below_median": 0.0868909858988938,
-    "boot_above_median": 0.09472406907868597,
-    "boot_below_vs_above_wilcoxon_p": 2.553449293148656e-92
+    "davis_kahan_spearman_rho": 0.14434176386151423,
+    "davis_kahan_spearman_p": 0.000546903677261811,
+    "boot_below_median": 0.08689098589889374,
+    "boot_above_median": 0.09446540969265285,
+    "boot_below_vs_above_wilcoxon_p": 1.5788184715067623e-84
   },
   "C230": {
     "n": 686,
     "median_reliable_k": 4.0,
-    "instab_below_median": 0.009623666771412475,
+    "instab_below_median": 0.00962366677141245,
     "instab_below_iqr": [
-      0.008797645206900281,
-      0.010728329938507242
+      0.00879764520690025,
+      0.0107283299385072
     ],
-    "instab_above_median": 0.01412571809781121,
+    "instab_above_median": 0.01412571809781115,
     "instab_above_iqr": [
-      0.012879904153042014,
-      0.01564051427430136
+      0.01287990415304195,
+      0.015640514274301326
     ],
     "below_vs_above_wilcoxon_p": 1.2230287621890855e-113,
     "frac_below_lt_above": 0.9941690962099126,
     "lip_full_median": 0.009211078351807699,
     "sharp_full_median": 0.2155546028730097,
-    "lip_vs_sharp_wilcoxon_p": 5.515989857620417e-114,
+    "lip_vs_sharp_wilcoxon_p": 5.515989857620418e-114,
     "frac_lip_lt_sharp": 1.0,
     "davis_kahan_spearman_rho": 0.23122415246476166,
-    "davis_kahan_spearman_p": 8.880965223356926e-10,
-    "boot_below_median": 0.08393686510651627,
-    "boot_above_median": 0.09245729713787873,
+    "davis_kahan_spearman_p": 8.880965223356927e-10,
+    "boot_below_median": 0.08393686510651625,
+    "boot_above_median": 0.0924572971378787,
     "boot_below_vs_above_wilcoxon_p": 3.0022349979473006e-107
   },
   "DECISION": {

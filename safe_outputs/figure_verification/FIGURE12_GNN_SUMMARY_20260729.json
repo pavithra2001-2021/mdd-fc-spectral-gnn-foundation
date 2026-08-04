@@ -1,16 +1,16 @@
 {
   "compiled_figure": 12,
   "audit_content_mapping": "GNN appendix instructions supplied as Figure 11",
-  "n_participants": 1304,
+  "n_participants": 1256,
   "relative_alignment_range": [
     -3,
     12
   ],
   "ratio_definition": "non-Lipschitz full-rank instability / integral-Lipschitz full-rank instability",
-  "ratio_n": 1304,
-  "ratio_median": 23.056779004335986,
+  "ratio_n": 1256,
+  "ratio_median": 23.076038064884003,
   "ratio_bootstrap95": [
-    22.75700864255748,
-    23.47396281278365
+    22.787056317499434,
+    23.4929916407885
   ]
 }

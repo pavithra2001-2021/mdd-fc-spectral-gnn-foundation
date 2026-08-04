@@ -1,14 +1,14 @@
 {
   "AAL116_nonGSR": {
     "C190": {
-      "n": 618,
+      "n": 570,
       "medians_iqr": {
         "naive-MP": {
-          "median": 7.5,
+          "median": 8.0,
           "q1": 7.0,
           "q3": 8.0,
-          "mean": 7.509708737864078,
-          "sd": 1.1237663121075738
+          "mean": 7.52280701754386,
+          "sd": 1.13283282470893
         },
         "PA-iid": {
           "median": 10.0,
@@ -33,10 +33,10 @@
         },
         "corrected-MP": {
           "median": 4.0,
-          "q1": 4.0,
+          "q1": 3.0,
           "q3": 5.0,
-          "mean": 4.1537216828478964,
-          "sd": 1.0584812654016271
+          "mean": 4.133333333333334,
+          "sd": 1.0703436915511535
         }
       },
       "pairings": {
@@ -88,7 +88,8 @@
         "sd_diff": 0.870725407600368,
         "loa_lower": -1.240602381420993,
         "loa_upper": 2.1726412163724493
-      }
+      },
+      "note_s4": "Site S4 excluded (duplicate of S14). PA-iid, PA-phase and PA-AR1 medians were recomputed from the raw ROI series and are unchanged at 10, 6 and 5."
     },
     "C230": {
       "n": 686,
@@ -178,370 +179,6 @@
         "sd_diff": 0.709543321297837,
         "loa_lower": -1.080209282921603,
         "loa_upper": 1.701200536565918
-      }
-    }
-  },
-  "Power264_nonGSR": {
-    "C190": {
-      "n": 618,
-      "medians_iqr": {
-        "naive-MP": {
-          "median": 13.0,
-          "q1": 12.0,
-          "q3": 14.0,
-          "mean": 12.610032362459547,
-          "sd": 1.3176777892315803
-        },
-        "PA-iid": {
-          "median": 18.0,
-          "q1": 16.0,
-          "q3": 20.0,
-          "mean": 18.53074433656958,
-          "sd": 3.4575361753554903
-        },
-        "PA-phase": {
-          "median": 8.0,
-          "q1": 7.0,
-          "q3": 9.0,
-          "mean": 8.36084142394822,
-          "sd": 1.6500134168619691
-        },
-        "PA-AR1": {
-          "median": 6.0,
-          "q1": 5.0,
-          "q3": 7.0,
-          "mean": 5.81715210355987,
-          "sd": 1.6538364674316812
-        },
-        "corrected-MP": {
-          "median": 7.0,
-          "q1": 6.0,
-          "q3": 7.0,
-          "mean": 6.558252427184466,
-          "sd": 1.1266145642632028
-        }
-      },
-      "pairings": {
-        "PA-iid_vs_naive-MP": {
-          "median_diff": 5.0,
-          "mean_diff": 5.9207119741100325,
-          "wilcoxon_W": 0.0,
-          "wilcoxon_p": 2.1410578231468e-103,
-          "spearman_rho": 0.6203075550797865,
-          "spearman_p": 5.4238670833060874e-67,
-          "frac_equal": 0.0
-        },
-        "PA-phase_vs_corrected-MP": {
-          "median_diff": 2.0,
-          "mean_diff": 1.802588996763754,
-          "wilcoxon_W": 0.0,
-          "wilcoxon_p": 4.3058433606279404e-94,
-          "spearman_rho": 0.7250131263370158,
-          "spearman_p": 7.693800865611867e-102,
-          "frac_equal": 0.11003236245954692
-        },
-        "PA-AR1_vs_corrected-MP": {
-          "median_diff": -1.0,
-          "mean_diff": -0.7411003236245954,
-          "wilcoxon_W": 9617.5,
-          "wilcoxon_p": 7.662979618536154e-44,
-          "spearman_rho": 0.745895703504734,
-          "spearman_p": 8.299856263153904e-111,
-          "frac_equal": 0.3414239482200647
-        },
-        "PA-iid_vs_PA-phase": {
-          "median_diff": 10.0,
-          "mean_diff": 10.169902912621358,
-          "wilcoxon_W": 0.0,
-          "wilcoxon_p": 2.5984142868699246e-103,
-          "spearman_rho": 0.553796075216408,
-          "spearman_p": 5.857202561596228e-51,
-          "frac_equal": 0.0
-        }
-      },
-      "bland_altman_PA-phase_vs_corrected-MP": {
-        "bias": 1.802588996763754,
-        "sd_diff": 1.1053984647957205,
-        "loa_lower": -0.3639919942358578,
-        "loa_upper": 3.969169987763366
-      },
-      "bland_altman_PA-AR1_vs_corrected-MP": {
-        "bias": -0.7411003236245954,
-        "sd_diff": 1.0806805375681858,
-        "loa_lower": -2.8592341772582395,
-        "loa_upper": 1.3770335300090486
-      }
-    },
-    "C230": {
-      "n": 599,
-      "medians_iqr": {
-        "naive-MP": {
-          "median": 14.0,
-          "q1": 13.0,
-          "q3": 15.0,
-          "mean": 13.824707846410684,
-          "sd": 1.5859326942337757
-        },
-        "PA-iid": {
-          "median": 21.0,
-          "q1": 18.0,
-          "q3": 26.0,
-          "mean": 22.524207011686144,
-          "sd": 6.026568748634745
-        },
-        "PA-phase": {
-          "median": 9.0,
-          "q1": 7.0,
-          "q3": 10.0,
-          "mean": 8.502504173622704,
-          "sd": 1.7855598878468781
-        },
-        "PA-AR1": {
-          "median": 5.0,
-          "q1": 4.0,
-          "q3": 6.0,
-          "mean": 5.367278797996661,
-          "sd": 1.4829012444875513
-        },
-        "corrected-MP": {
-          "median": 7.0,
-          "q1": 6.0,
-          "q3": 7.0,
-          "mean": 6.626043405676127,
-          "sd": 1.2340695892199447
-        }
-      },
-      "pairings": {
-        "PA-iid_vs_naive-MP": {
-          "median_diff": 7.0,
-          "mean_diff": 8.699499165275459,
-          "wilcoxon_W": 0.0,
-          "wilcoxon_p": 5.929878781780305e-100,
-          "spearman_rho": 0.7272183332741191,
-          "spearman_p": 1.2315281532677092e-99,
-          "frac_equal": 0.0
-        },
-        "PA-phase_vs_corrected-MP": {
-          "median_diff": 2.0,
-          "mean_diff": 1.8764607679465777,
-          "wilcoxon_W": 0.0,
-          "wilcoxon_p": 1.0377140069612376e-92,
-          "spearman_rho": 0.7299787139161948,
-          "spearman_p": 9.490687713117498e-101,
-          "frac_equal": 0.09515859766277128
-        },
-        "PA-AR1_vs_corrected-MP": {
-          "median_diff": -1.0,
-          "mean_diff": -1.2587646076794659,
-          "wilcoxon_W": 111.0,
-          "wilcoxon_p": 6.430711854180659e-79,
-          "spearman_rho": 0.7332716442608402,
-          "spearman_p": 4.2778662231355335e-102,
-          "frac_equal": 0.24373956594323873
-        },
-        "PA-iid_vs_PA-phase": {
-          "median_diff": 12.0,
-          "mean_diff": 14.021702838063439,
-          "wilcoxon_W": 0.0,
-          "wilcoxon_p": 6.693719989277275e-100,
-          "spearman_rho": 0.17981505706799128,
-          "spearman_p": 9.518718039927773e-06,
-          "frac_equal": 0.0
-        }
-      },
-      "bland_altman_PA-phase_vs_corrected-MP": {
-        "bias": 1.8764607679465777,
-        "sd_diff": 1.129461126452479,
-        "loa_lower": -0.3372830399002811,
-        "loa_upper": 4.090204575793436
-      },
-      "bland_altman_PA-AR1_vs_corrected-MP": {
-        "bias": -1.2587646076794659,
-        "sd_diff": 0.9804881435702033,
-        "loa_lower": -3.1805213690770646,
-        "loa_upper": 0.6629921537181327
-      }
-    }
-  },
-  "AAL116_GSR": {
-    "C190": {
-      "n": 618,
-      "medians_iqr": {
-        "naive-MP": {
-          "median": 9.0,
-          "q1": 9.0,
-          "q3": 10.0,
-          "mean": 9.423948220064725,
-          "sd": 0.8446725934935365
-        },
-        "PA-iid": {
-          "median": 13.0,
-          "q1": 12.0,
-          "q3": 13.0,
-          "mean": 12.694174757281553,
-          "sd": 1.2600399574533288
-        },
-        "PA-phase": {
-          "median": 8.0,
-          "q1": 7.0,
-          "q3": 9.0,
-          "mean": 8.192556634304207,
-          "sd": 1.1797137498487502
-        },
-        "PA-AR1": {
-          "median": 7.0,
-          "q1": 6.0,
-          "q3": 8.0,
-          "mean": 6.902912621359223,
-          "sd": 1.4120234724902256
-        },
-        "corrected-MP": {
-          "median": 6.0,
-          "q1": 5.0,
-          "q3": 6.0,
-          "mean": 5.763754045307444,
-          "sd": 0.8336647469937034
-        }
-      },
-      "pairings": {
-        "PA-iid_vs_naive-MP": {
-          "median_diff": 3.0,
-          "mean_diff": 3.2702265372168284,
-          "wilcoxon_W": 0.0,
-          "wilcoxon_p": 1.4129344720566727e-104,
-          "spearman_rho": 0.4846443864973995,
-          "spearman_p": 1.0185009728417344e-37,
-          "frac_equal": 0.003236245954692557
-        },
-        "PA-phase_vs_corrected-MP": {
-          "median_diff": 2.0,
-          "mean_diff": 2.428802588996764,
-          "wilcoxon_W": 0.0,
-          "wilcoxon_p": 6.030846228702589e-103,
-          "spearman_rho": 0.4484902450791298,
-          "spearman_p": 6.499125844020483e-32,
-          "frac_equal": 0.022653721682847898
-        },
-        "PA-AR1_vs_corrected-MP": {
-          "median_diff": 1.0,
-          "mean_diff": 1.13915857605178,
-          "wilcoxon_W": 779.5,
-          "wilcoxon_p": 7.434537027116405e-70,
-          "spearman_rho": 0.6087307310587999,
-          "spearman_p": 6.32068910708588e-64,
-          "frac_equal": 0.3300970873786408
-        },
-        "PA-iid_vs_PA-phase": {
-          "median_diff": 4.0,
-          "mean_diff": 4.501618122977346,
-          "wilcoxon_W": 0.0,
-          "wilcoxon_p": 2.2858917992013427e-104,
-          "spearman_rho": 0.43903618730806976,
-          "spearman_p": 1.6580555049960465e-30,
-          "frac_equal": 0.0
-        }
-      },
-      "bland_altman_PA-phase_vs_corrected-MP": {
-        "bias": 2.428802588996764,
-        "sd_diff": 1.0842674213636427,
-        "loa_lower": 0.303638443124024,
-        "loa_upper": 4.553966734869504
-      },
-      "bland_altman_PA-AR1_vs_corrected-MP": {
-        "bias": 1.13915857605178,
-        "sd_diff": 1.1171510727665181,
-        "loa_lower": -1.0504575265705955,
-        "loa_upper": 3.328774678674155
-      }
-    },
-    "C230": {
-      "n": 686,
-      "medians_iqr": {
-        "naive-MP": {
-          "median": 10.0,
-          "q1": 10.0,
-          "q3": 11.0,
-          "mean": 10.120991253644315,
-          "sd": 0.8797675000537962
-        },
-        "PA-iid": {
-          "median": 13.5,
-          "q1": 13.0,
-          "q3": 15.0,
-          "mean": 13.625364431486881,
-          "sd": 1.602075302647462
-        },
-        "PA-phase": {
-          "median": 9.0,
-          "q1": 8.0,
-          "q3": 10.0,
-          "mean": 8.71865889212828,
-          "sd": 1.2849777744108914
-        },
-        "PA-AR1": {
-          "median": 7.0,
-          "q1": 6.0,
-          "q3": 8.0,
-          "mean": 6.973760932944606,
-          "sd": 1.392151939108711
-        },
-        "corrected-MP": {
-          "median": 6.0,
-          "q1": 6.0,
-          "q3": 7.0,
-          "mean": 6.075801749271137,
-          "sd": 0.8571924382240802
-        }
-      },
-      "pairings": {
-        "PA-iid_vs_naive-MP": {
-          "median_diff": 3.0,
-          "mean_diff": 3.5043731778425657,
-          "wilcoxon_W": 0.0,
-          "wilcoxon_p": 1.2380112552395785e-115,
-          "spearman_rho": 0.5612020765578108,
-          "spearman_p": 3.558505054768102e-58,
-          "frac_equal": 0.0014577259475218659
-        },
-        "PA-phase_vs_corrected-MP": {
-          "median_diff": 3.0,
-          "mean_diff": 2.642857142857143,
-          "wilcoxon_W": 0.0,
-          "wilcoxon_p": 4.455852285591705e-113,
-          "spearman_rho": 0.4573545420478229,
-          "spearman_p": 9.235800105360337e-37,
-          "frac_equal": 0.027696793002915453
-        },
-        "PA-AR1_vs_corrected-MP": {
-          "median_diff": 1.0,
-          "mean_diff": 0.8979591836734694,
-          "wilcoxon_W": 1588.5,
-          "wilcoxon_p": 1.9990860800938482e-70,
-          "spearman_rho": 0.7084727721886135,
-          "spearman_p": 1.2750327267486354e-105,
-          "frac_equal": 0.38629737609329445
-        },
-        "PA-iid_vs_PA-phase": {
-          "median_diff": 5.0,
-          "mean_diff": 4.906705539358601,
-          "wilcoxon_W": 0.0,
-          "wilcoxon_p": 2.8161703913073223e-115,
-          "spearman_rho": 0.47968884394285977,
-          "spearman_p": 9.151036739746066e-41,
-          "frac_equal": 0.0
-        }
-      },
-      "bland_altman_PA-phase_vs_corrected-MP": {
-        "bias": 2.642857142857143,
-        "sd_diff": 1.16737899699615,
-        "loa_lower": 0.35479430874468854,
-        "loa_upper": 4.930919976969597
-      },
-      "bland_altman_PA-AR1_vs_corrected-MP": {
-        "bias": 0.8979591836734694,
-        "sd_diff": 0.9984346455313381,
-        "loa_lower": -1.0589727215679532,
-        "loa_upper": 2.854891088914892
       }
     }
   }

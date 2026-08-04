@@ -27,6 +27,15 @@ CONDITION_SEEDS = {
     ("Power264", "nonGSR"): 20308698,
     ("AAL116", "GSR"): 20352861,
 }
+EXCLUDED_SUBJECT_PREFIXES = ("S4-",)
+EXPECTED_RETAINED_SAMPLE_SIZES = {
+    ("AAL116", "nonGSR"): 293,
+    ("Power264", "nonGSR"): 290,
+    ("AAL116", "GSR"): 289,
+}
+
+def is_excluded_subject(value):
+    return str(value).startswith(EXCLUDED_SUBJECT_PREFIXES)
 
 def subj_of(f):
     m = re.match(r"ROISignals_(S\d+-\d+-\d+)", os.path.basename(f)); return m.group(1) if m else None
@@ -42,7 +51,11 @@ HEADER = ["atlas", "pipeline", "subj", "cohort", "N", "T", "K_FDR", "K_FDR_emp",
 def main():
     done = set()
     if os.path.exists(OUT):
-        try: done = set((r.atlas, r.pipeline, r.subj) for r in pd.read_csv(OUT).itertuples())
+        try:
+            existing = pd.read_csv(OUT)
+            existing = existing.loc[~existing["subj"].map(is_excluded_subject)].copy()
+            existing.to_csv(OUT, index=False)
+            done = set((r.atlas, r.pipeline, r.subj) for r in existing.itertuples())
         except Exception: done = set()
     mode = "a" if done else "w"
     fh = open(OUT, mode, newline=""); w = csv.DictWriter(fh, fieldnames=HEADER)
@@ -53,7 +66,14 @@ def main():
         fmap = filemap(pipe)
         rng = np.random.default_rng(CONDITION_SEEDS[(atlas, pipe)])
         idx = np.sort(rng.choice(len(df), size=min(N_SUB, len(df)), replace=False))
-        sub = df.iloc[idx]; n = 0
+        sub = df.iloc[idx]
+        input_contains_s4 = df["subj"].map(is_excluded_subject).any()
+        sub = sub.loc[~sub["subj"].map(is_excluded_subject)].copy()
+        if input_contains_s4:
+            expected = EXPECTED_RETAINED_SAMPLE_SIZES[(atlas, pipe)]
+            if len(sub) != expected:
+                raise RuntimeError(f"fixed post-exclusion sample has {len(sub)} rows; expected {expected}")
+        n = 0
         for _, r in sub.iterrows():
             subj = r["subj"]
             if (atlas, pipe, subj) in done: continue

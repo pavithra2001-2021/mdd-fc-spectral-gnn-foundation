@@ -13,19 +13,19 @@
   "phase2_reduction": {
     "REST_AAL_nonGSR": {
       "tag": "REST",
-      "mean_naive": 7.71,
-      "mean_corr": 4.19,
+      "mean_naive": 7.73,
+      "mean_corr": 4.18,
       "median_naive": 8,
       "median_corr": 4,
-      "reduction_from_means_pct": 45.7,
+      "reduction_from_means_pct": 45.9,
       "reduction_from_medians_pct": 50.0,
-      "paired_reduction_mean_pct": 45.9,
+      "paired_reduction_mean_pct": 46.1,
       "paired_reduction_ci": [
-        45.2,
-        46.5
+        45.4,
+        46.8
       ],
       "paired_reduction_median_pct": 44.4,
-      "relative_overcount_mean_pct": 96.6
+      "relative_overcount_mean_pct": 97.5
     },
     "ABIDE_nonGSR": {
       "tag": "ABIDE",
@@ -46,12 +46,12 @@
   },
   "phase3_mixed": {
     "REST_C190": {
-      "ICC_site": 0.0498,
-      "site_var": 0.0563,
-      "resid_var": 1.0741,
-      "beta_dx": 0.139,
-      "p_dx": 0.0971,
-      "n": 618
+      "ICC_site": 0.0512,
+      "site_var": 0.0593,
+      "resid_var": 1.0972,
+      "beta_dx": 0.156,
+      "p_dx": 0.0783,
+      "n": 570
     },
     "REST_C230": {
       "ICC_site": 0.0863,
@@ -62,12 +62,12 @@
       "n": 686
     },
     "REST_pooled": {
-      "ICC_site": 0.0657,
-      "site_var": 0.0833,
-      "resid_var": 1.1847,
-      "beta_dx": 0.149,
-      "p_dx": 0.0143,
-      "n": 1304
+      "ICC_site": 0.0683,
+      "site_var": 0.0879,
+      "resid_var": 1.1994,
+      "beta_dx": 0.157,
+      "p_dx": 0.0121,
+      "n": 1256
     },
     "ABIDE_unadj": {
       "ICC_site": 0.1876,

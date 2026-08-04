@@ -10,6 +10,14 @@ edge as the pooled 99th percentile of eigenvalues from per-ROI Fourier
 phase-randomized surrogates, alongside a formal per-surrogate-maximum comparator and
 the null, simulation, and robustness controls reported in the paper.
 
+## Cohort correction: Site S4 exclusion
+
+Site S4 was excluded before cohort construction because the data provider identified it as a duplicate of Site S14.
+Site S14 remains included. The corrected REST-meta-MDD cohort contains 1,256
+participants from 14 sites (690 MDD, 566 controls): C190 contains 570
+participants and C230 contains 686. The Power-264 condition contains 1,169
+participants.
+
 ## Installation
 
 ```bash
@@ -61,7 +69,7 @@ export MDD_FC_RESULTS_ROOT=/path/to/REST-meta-MDD/Results
 export MDD_FC_RUN_DIR=./run
 
 python src/rmt_corrected.py     # per-subject naive and corrected counts
-python src/part1_rankwise.py    # max-statistic comparator, B=200, n=300 per condition
+python src/part1_rankwise.py    # fixed comparator subsamples; S4 rows removed without replacement
 python src/part2_effdof.py      # effective-DOF bridge
 python src/stats_site_dx.py     # site versus diagnosis
 ```
@@ -87,6 +95,10 @@ Participant-level REST-meta-MDD data and derived participant-level outputs are n
 distributed because redistribution is prohibited by the applicable Data Use
 Agreement. Authorized users can regenerate these outputs locally by running the
 supplied code on data obtained through the approved access process.
+
+The analysis code applies the S4 exclusion before cohort construction and retains S14.
+Authorized users may therefore keep provider-delivered source files unchanged locally;
+the public code omits S4 from every current analysis output.
 
 The package contains source code, simulation materials, aggregate results, group-level
 tables, and non-identifying figures. It contains no REST-meta-MDD participant

@@ -24,6 +24,9 @@ ph = pd.read_csv(os.path.join(ABD, "00_audit", "abide_phenotypic.csv"))
 ph["SUB_ID"] = ph["SUB_ID"].astype(str); ab["SUB_ID"] = ab["SUB_ID"].astype(str)
 ab = ab.merge(ph[["SUB_ID", "AGE_AT_SCAN", "SEX", "func_mean_fd"]], on="SUB_ID", how="left")
 rest = pd.read_csv(os.path.join(REST, "corrected_per_subject_AAL_nonGSR.csv"))
+rest = rest.loc[~rest["site"].astype(str).eq("S4")].copy()
+if not rest["site"].astype(str).eq("S14").any():
+    raise RuntimeError("S14 must remain after excluding duplicate Site S4")
 
 # ================= PHASE 1: ABIDE n=284 eligibility =================
 ab["truncation_eligible"] = ab["T"] >= 200

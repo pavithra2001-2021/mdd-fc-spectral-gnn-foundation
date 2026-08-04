@@ -25,6 +25,10 @@ def file_map():
 def main():
     import pandas as pd
     prior = pd.read_csv(PRIOR)
+    if "site" in prior.columns:
+        prior = prior.loc[~prior["site"].astype(str).eq("S4")].copy()
+    elif "subj" in prior.columns:
+        prior = prior.loc[~prior["subj"].astype(str).str.startswith("S4-")].copy()
     fmap = file_map()
     kcols = [f"instab_edge_lip_k{k}" for k in G.K_LIST]
     bcols = [f"instab_boot_lip_k{k}" for k in G.K_LIST]

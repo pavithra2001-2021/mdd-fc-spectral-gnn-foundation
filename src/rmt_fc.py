@@ -19,6 +19,7 @@ MASTER_SEED = 20260629
 
 # cohorts are defined by exact scan length T
 COHORTS = {"C190": 190, "C230": 230}
+EXCLUDED_SITES = {"S4"}
 
 # ----------------------------------------------------------------------------
 # I/O and FC construction
@@ -29,6 +30,10 @@ def parse_id(fname):
     diag = {"1": "MDD", "2": "NC"}.get(grp, grp)
     return {"site": "S" + site, "group": grp, "diag": diag,
             "subj": f"S{site}-{grp}-{sid}"}
+
+def is_excluded_file(path):
+    """Return True for provider-identified duplicate sites excluded a priori."""
+    return parse_id(path)["site"] in EXCLUDED_SITES
 
 def load_roi(path, n=N_ROI):
     return sio.loadmat(path)["ROISignals"][:, :n].astype(float)
@@ -317,6 +322,8 @@ def list_cohort_files(T_target):
     files = sorted(glob.glob(os.path.join(DATA_DIR, "ROISignals_S*.mat")))
     out = []
     for f in files:
+        if is_excluded_file(f):
+            continue
         info = {n: s for n, s, _ in sio.whosmat(f)}
         if info["ROISignals"][0] == T_target:
             out.append(f)

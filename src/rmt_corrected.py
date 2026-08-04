@@ -23,10 +23,13 @@ def load_block(path, cols):
     a, b = cols
     return sio.loadmat(path)["ROISignals"][:, a:b].astype(float)
 
-def list_files(pipeline, T_target):
+def list_files(pipeline, T_target, include_excluded=False):
+    """List cohort files, excluding provider-identified duplicate sites by default."""
     d = os.path.join(RESULTS_ROOT, PIPELINES[pipeline])
     out = []
     for f in sorted(glob.glob(os.path.join(d, "ROISignals_S*.mat"))):
+        if not include_excluded and R.is_excluded_file(f):
+            continue
         info = {n: s for n, s, _ in sio.whosmat(f)}
         if info["ROISignals"][0] == T_target:
             out.append(f)

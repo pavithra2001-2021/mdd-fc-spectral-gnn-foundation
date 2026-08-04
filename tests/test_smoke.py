@@ -35,6 +35,11 @@ def main():
     assert abs(hi - (1 + np.sqrt(N / T)) ** 2) < 1e-9, "MP upper edge incorrect"
     print("MP edges                 OK   lambda+ = %.4f" % hi)
 
+    assert R.is_excluded_file("ROISignals_S4-1-0001.mat")
+    assert not R.is_excluded_file("ROISignals_S14-1-0001.mat")
+    assert RC.list_files.__defaults__ == (False,)
+    print("S4 exclusion / S14 keep  OK")
+
     x = ar1(T, N, 0.6, rng)
     eigs, vecs, C, keep = R.corr_and_eig(x)
     assert eigs.size == int(keep.sum()) == N

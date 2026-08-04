@@ -1,11 +1,11 @@
 {
   "Table3_REST_cohort_split": {
     "C190": {
-      "naive": "7 (7-8)",
-      "corr99": "4 (4-5)",
+      "naive": "8 (7-8)",
+      "corr99": "4 (3-5)",
       "corr95": "6 (5-7)",
       "corrmax": "3 (3-4)",
-      "n": 618
+      "n": 570
     },
     "C230": {
       "naive": "8 (7-9)",
@@ -17,17 +17,17 @@
   },
   "REST_site_vs_diag": {
     "C190": {
-      "n": 618,
-      "n_sites": 8,
-      "eta2_site": 0.0539,
-      "omega2_site": 0.043,
-      "eps2_site": 0.0431,
-      "eta2_diag": 0.0062,
-      "omega2_diag": 0.0046,
-      "ICC_site": 0.0,
-      "diag_beta": -0.1329,
-      "diag_p_mixed": 0.1111,
-      "diag_perm_p": 0.0715
+      "n": 570,
+      "n_sites": 7,
+      "eta2_site": 0.0526,
+      "omega2_site": 0.0424,
+      "eps2_site": 0.0425,
+      "eta2_diag": 0.0076,
+      "omega2_diag": 0.0059,
+      "ICC_site": 0.0512,
+      "diag_beta": -0.1556,
+      "diag_p_mixed": 0.0783,
+      "diag_perm_p": 0.0525
     },
     "C230": {
       "n": 686,
@@ -37,23 +37,23 @@
       "eps2_site": 0.0828,
       "eta2_diag": 0.0065,
       "omega2_diag": 0.005,
-      "ICC_site": 0.0,
-      "diag_beta": -0.1507,
-      "diag_p_mixed": 0.0855,
-      "diag_perm_p": 0.0495
+      "ICC_site": 0.0863,
+      "diag_beta": -0.1572,
+      "diag_p_mixed": 0.0737,
+      "diag_perm_p": 0.0485
     },
     "POOLED": {
-      "n": 1304,
-      "n_sites": 15,
-      "eta2_site": 0.0761,
-      "omega2_site": 0.0661,
-      "eps2_site": 0.0661,
-      "eta2_diag": 0.0065,
-      "omega2_diag": 0.0057,
-      "ICC_site": 0.0,
-      "diag_beta": -0.1421,
-      "diag_p_mixed": 0.0192,
-      "diag_perm_p": 0.011
+      "n": 1256,
+      "n_sites": 14,
+      "eta2_site": 0.0767,
+      "omega2_site": 0.067,
+      "eps2_site": 0.067,
+      "eta2_diag": 0.0071,
+      "omega2_diag": 0.0063,
+      "ICC_site": 0.0683,
+      "diag_beta": -0.1569,
+      "diag_p_mixed": 0.0121,
+      "diag_perm_p": 0.01
     }
   },
   "ABIDE_site_vs_diag": {
@@ -74,5 +74,5 @@
     "motion_p": 0.6077,
     "age_p": 0.3407
   },
-  "_runtime_s": 0.8
+  "_runtime_s": null
 }

@@ -1,15 +1,15 @@
-=== PART 1: rank-wise vs pooled-99th (per-condition dispersion) ===
-  AAL116_GSR: K_FDR med=8 IQR=2 CV=0.15 | K_FWER med=5 IQR=1 | pooled99 med=6 IQR=1 CV=0.14
-  AAL116_nonGSR: K_FDR med=6 IQR=1 CV=0.28 | K_FWER med=4 IQR=1 | pooled99 med=4 IQR=1 CV=0.27
-  Power264_nonGSR: K_FDR med=8 IQR=2 CV=0.20 | K_FWER med=5 IQR=2 | pooled99 med=7 IQR=1 CV=0.17
+=== PART 1: rank-wise vs pooled-99th (S4-excluded fixed subsamples) ===
+  AAL116_GSR: n=289 | K_FDR med=8 IQR=2 CV=0.15 | K_FWER med=5 IQR=1 | pooled99 med=6 IQR=1 CV=0.14
+  AAL116_nonGSR: n=293 | K_FDR med=6 IQR=1 CV=0.28 | K_FWER med=4 IQR=1 | pooled99 med=4 IQR=1 CV=0.27
+  Power264_nonGSR: n=290 | K_FDR med=8 IQR=2 CV=0.20 | K_FWER med=5 IQR=2 | pooled99 med=7 IQR=1 CV=0.17
 
-cross-condition median spread (lower = more stable across atlas/pipeline):
+cross-condition median spread:
   K_FDR: medians=['8', '6', '8'] range=2 CV=0.13
   K_FWER: medians=['5', '4', '5'] range=1 CV=0.10
   pooled99: medians=['6', '4', '7'] range=3 CV=0.22
 
-=== PART 2: effective-DOF bridge: Spearman rho=0.83 (p=0.0e+00, n=3825) ===
-  T_eff(edge) median=69, xDF T_eff median=45, nominal T median=230
+=== PART 2: effective-DOF bridge: Spearman rho=0.83 (p=0.0e+00, n=3681) ===
+  T_eff(edge) median=68, xDF T_eff median=45, nominal T median=230
 
 === PART 3: calibration ===
   rho=0.0: null_FPR=0.10 (mean K=0.16), recovered=5/5

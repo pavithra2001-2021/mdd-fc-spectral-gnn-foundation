@@ -29,6 +29,10 @@ t0 = time.time()
 for atlas, pipe, csv in CONDS:
     cols = RC.ATLASES[atlas]
     df = pd.read_csv(os.path.join(CORR, csv))
+    if "site" in df.columns:
+        df = df.loc[~df["site"].astype(str).eq("S4")].copy()
+    elif "subj" in df.columns:
+        df = df.loc[~df["subj"].astype(str).str.startswith("S4-")].copy()
     fmap = filemap(pipe)
     n = 0
     for _, r in df.iterrows():

@@ -34,8 +34,9 @@ def perm_diag_np(y, diag, site, nperm=2000):
         if F(p)>=obs: cnt+=1
     return float(obs),(cnt+1)/(nperm+1)
 
-def icc_site(df):
-    m=smf.mixedlm("Y ~ 1", df, groups=df["site"]).fit(reml=True, method="lbfgs")
+def icc_site(df, method=None):
+    fit_args = {"method": method} if method else {}
+    m=smf.mixedlm("Y ~ 1", df, groups=df["site"]).fit(reml=True, **fit_args)
     vs=float(m.cov_re.iloc[0,0]); ve=float(m.scale); return vs/(vs+ve)
 
 out={}
@@ -43,6 +44,9 @@ out={}
 r=pd.read_csv(f"{BASE}/RMT_FC_CORRECTED_2026-06-29_1634/01_results/corrected_per_subject_AAL_nonGSR.csv")
 r=r.rename(columns={"signal_corr99":"corr99","signal_naive":"naive","signal_corr95":"corr95","signal_corrmax":"corrmax"})
 r["site"]=r["site"].astype(str)
+r=r.loc[~r["site"].eq("S4")].copy()
+if not r["site"].eq("S14").any():
+    raise RuntimeError("S14 must remain after excluding duplicate Site S4")
 def med_iqr(s): s=np.asarray(s,float); return f"{int(np.median(s))} ({int(np.percentile(s,25))}-{int(np.percentile(s,75))})"
 out["Table3_REST_cohort_split"]={coh:{**{c:med_iqr(sub[c]) for c in ["naive","corr99","corr95","corrmax"]},"n":int(len(sub))} for coh,sub in r.groupby("cohort")}
 rest={}
@@ -50,7 +54,7 @@ for coh,sub in list(r.groupby("cohort"))+[("POOLED",r)]:
     y=sub["corr99"].astype(float).values; site=sub["site"].values; diag=sub["diag"].values
     es_s=eff_sizes(y,site); es_d=eff_sizes(y,diag)
     d=sub.copy(); d["Y"]=y; icc=icc_site(d)
-    mm=smf.mixedlm("Y ~ C(diag)", d, groups=d["site"]).fit(reml=False,method="lbfgs")
+    mm=smf.mixedlm("Y ~ C(diag)", d, groups=d["site"]).fit(reml=False)
     dc=[p for p in mm.params.index if p.startswith("C(diag)")][0]
     obsF,pp=perm_diag_np(y,diag,site,2000)
     rest[coh]=dict(n=int(len(sub)),n_sites=es_s["k"],
@@ -64,7 +68,7 @@ ph=pd.read_csv(f"{BASE}/ABIDE_RMT_2026-07-02_0919/00_audit/abide_phenotypic.csv"
 key="SUB_ID" if "SUB_ID" in ph.columns else "subject"
 cov=ph[[key,"AGE_AT_SCAN","SEX","func_mean_fd"]].rename(columns={key:"SUB_ID"})
 a=a.merge(cov,on="SUB_ID",how="left"); a["site"]=a["SITE_ID"].astype(str); a["Y"]=a["corr99"].astype(float); a["diag"]=a["diag"].astype(str)
-es_s=eff_sizes(a["Y"].values,a["site"].values); es_d=eff_sizes(a["Y"].values,a["diag"].values); icc=icc_site(a)
+es_s=eff_sizes(a["Y"].values,a["site"].values); es_d=eff_sizes(a["Y"].values,a["diag"].values); icc=icc_site(a, method="lbfgs")
 mm=smf.mixedlm("Y ~ C(diag)", a, groups=a["site"]).fit(reml=False,method="lbfgs")
 dc=[p for p in mm.params.index if p.startswith("C(diag)")][0]
 ac=a.dropna(subset=["AGE_AT_SCAN","SEX","func_mean_fd"]).copy()

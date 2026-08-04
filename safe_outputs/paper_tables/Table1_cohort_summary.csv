@@ -1,4 +1,4 @@
 Dataset,Cohort,N,Cases,Controls,Sites,Timepoints,Atlas,Pipelines
-REST-meta-MDD,C190,618,327,291,8,190,AAL-116,non-GSR + GSR
+REST-meta-MDD,C190,570,303,267,7,190,AAL-116,non-GSR + GSR
 REST-meta-MDD,C230,686,387,299,7,230,AAL-116,non-GSR + GSR
 ABIDE-I,pooled (QC),641,292,349,13,151-295,AAL-116,non-GSR + GSR
