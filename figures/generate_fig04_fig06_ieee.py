@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Regenerate Figures 3 and 5 from the locked display values.
+"""Regenerate current Figures 4 and 6 from locked display values.
 
-No analysis is rerun; the outputs are vector PDFs drawn with ReportLab.
+The script fixes label/legend collisions without rerunning any analysis.
+Outputs are original vector PDFs drawn with ReportLab.
 """
 
 from __future__ import annotations
@@ -31,35 +32,35 @@ NAVY_LIGHT = HexColor("#829CB5")
 PALE = HexColor("#F7F9FB")
 
 
+def register_fonts():
+    """Locate a regular/bold sans pair, falling back to PDF base fonts."""
+    import os
 
-def _find_fonts():
-    """Locate a regular/bold sans pair across platforms; None falls back to Helvetica."""
-    import os as _os
     candidates = [
         (r"C:\Windows\Fonts\arial.ttf", r"C:\Windows\Fonts\arialbd.ttf"),
-        ("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
-         "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"),
-        ("/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
-         "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"),
-        ("/System/Library/Fonts/Supplemental/Arial.ttf",
-         "/System/Library/Fonts/Supplemental/Arial Bold.ttf"),
+        (
+            "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+            "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+        ),
+        (
+            "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+            "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+        ),
+        (
+            "/System/Library/Fonts/Supplemental/Arial.ttf",
+            "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
+        ),
     ]
-    env_r, env_b = _os.environ.get("MDD_FC_FONT_REGULAR"), _os.environ.get("MDD_FC_FONT_BOLD")
-    if env_r and env_b:
-        candidates.insert(0, (env_r, env_b))
-    for r, b in candidates:
-        if _os.path.exists(r) and _os.path.exists(b):
-            return Path(r), Path(b)
-    return None, None
-
-def register_fonts():
-    regular, bold = _find_fonts()
-    if regular is None or bold is None:
-        return "Helvetica", "Helvetica-Bold"
-    if regular.exists() and bold.exists():
-        pdfmetrics.registerFont(TTFont("FigureSans", str(regular)))
-        pdfmetrics.registerFont(TTFont("FigureSans-Bold", str(bold)))
-        return "FigureSans", "FigureSans-Bold"
+    env_regular = os.environ.get("MDD_FC_FONT_REGULAR")
+    env_bold = os.environ.get("MDD_FC_FONT_BOLD")
+    if env_regular and env_bold:
+        candidates.insert(0, (env_regular, env_bold))
+    for regular_value, bold_value in candidates:
+        regular, bold = Path(regular_value), Path(bold_value)
+        if regular.exists() and bold.exists():
+            pdfmetrics.registerFont(TTFont("FigureSans", str(regular)))
+            pdfmetrics.registerFont(TTFont("FigureSans-Bold", str(bold)))
+            return "FigureSans", "FigureSans-Bold"
     return "Helvetica", "Helvetica-Bold"
 
 
@@ -123,9 +124,9 @@ def draw_log_tick(c, x, y, exponent):
     c.drawRightString(right - exp_w - 0.6, y - 2, "10")
 
 
-def figure3(input_dir: Path, output_dir: Path):
+def figure4(input_dir: Path, output_dir: Path):
     rows = []
-    with (input_dir / "fig03_representative_spectrum.csv").open(newline="", encoding="utf-8") as stream:
+    with (input_dir / "fig04_representative_spectrum.csv").open(newline="", encoding="utf-8") as stream:
         for row in csv.DictReader(stream):
             rows.append(row)
     ranks = [int(row["rank"]) for row in rows]
@@ -135,7 +136,7 @@ def figure3(input_dir: Path, output_dir: Path):
     above = [value > corrected for value in eig]
 
     width, height = 3.46 * inch, 3.04 * inch
-    out = output_dir / "Fig03_spectrum.pdf"
+    out = output_dir / "Fig04_representative_eigenspectrum.pdf"
     c = canvas.Canvas(str(out), pagesize=(width, height), pageCompression=1)
     c.setTitle("Representative FC eigenspectrum")
     c.setSubject("Locked representative participant; vector redraw without analysis rerun")
@@ -178,11 +179,11 @@ def figure3(input_dir: Path, output_dir: Path):
     c.setLineWidth(0.45)
     c.roundRect(box_x, box_y, box_w, box_h, 3, stroke=1, fill=1)
     line(c, box_x + 7, box_y + 24, box_x + 25, box_y + 24, TEAL, 1.1, [5, 2, 1, 2])
-    text(c, box_x + 30, box_y + 21, f"Corrected 99th edge = {corrected:.2f}", 5.8, INK)
+    text(c, box_x + 30, box_y + 21, f"Pooled Q0.99 threshold = {corrected:.2f}", 5.8, INK)
     line(c, box_x + 7, box_y + 14, box_x + 25, box_y + 14, ORANGE, 1.1, [4, 2])
-    text(c, box_x + 30, box_y + 11, f"Naive MP edge = {naive:.2f}", 5.8, INK)
+    text(c, box_x + 30, box_y + 11, f"MP upper edge = {naive:.2f}", 5.8, INK)
     marker(c, box_x + 16, box_y + 5, "square", TEAL, 1.8, True)
-    text(c, box_x + 30, box_y + 2, f"{sum(above)} modes above corrected edge", 5.8, INK)
+    text(c, box_x + 30, box_y + 2, f"{sum(above)} modes above threshold", 5.8, INK)
 
     text(c, (left + right) / 2, 6, "Eigenvalue rank", 7.0, INK, REGULAR, "center")
     rotated_text(c, 12, (bottom + top) / 2, "Eigenvalue (log scale)", 7.0)
@@ -218,12 +219,12 @@ def legend_line(c, x, y, color, shape, label, dash=None):
     text(c, x + 21, y - 2.2, label, 5.8, INK)
 
 
-def figure5(input_dir: Path, output_dir: Path):
-    values = json.loads((input_dir / "fig05_locked_plot_values.json").read_text(encoding="utf-8"))
+def figure6(input_dir: Path, output_dir: Path):
+    values = json.loads((input_dir / "fig06_locked_plot_values.json").read_text(encoding="utf-8"))
     pa, pb, pc = values["panel_a"], values["panel_b"], values["panel_c"]
 
     width, height = 7.25 * inch, 2.55 * inch
-    out = output_dir / "Fig05_simulation_ieee.pdf"
+    out = output_dir / "Fig06_simulation_calibration_rank_recovery.pdf"
     c = canvas.Canvas(str(out), pagesize=(width, height), pageCompression=1)
     c.setTitle("Simulation specificity, rank recovery, and surrogate-count stability")
     c.setSubject("Locked R=100 display values; vector redraw without analysis rerun")
@@ -257,7 +258,7 @@ def figure5(input_dir: Path, output_dir: Path):
             errorbar(c, xx, yy, y0(mean - spread), y0(mean + spread), color)
             marker(c, xx, yy, shape, color, 2.4, True)
     legend_line(c, panel_x[0] + 8, bottom + plot_h - 10, ORANGE, "circle", "Naive MP")
-    legend_line(c, panel_x[0] + 8, bottom + plot_h - 22, TEAL, "square", "Corrected 99th", [4, 2])
+    legend_line(c, panel_x[0] + 8, bottom + plot_h - 22, TEAL, "square", "Pooled Q0.99", [4, 2])
     text(c, panel_x[0] + panel_w[0] / 2, 7, "AR(1) autocorrelation rho", 6.5, INK, REGULAR, "center")
     rotated_text(c, 11, bottom + plot_h / 2, "False-positive mode count", 6.6)
 
@@ -324,8 +325,8 @@ def main():
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    figure3(args.input_dir.resolve(), args.output_dir.resolve())
-    figure5(args.input_dir.resolve(), args.output_dir.resolve())
+    figure4(args.input_dir.resolve(), args.output_dir.resolve())
+    figure6(args.input_dir.resolve(), args.output_dir.resolve())
 
 
 if __name__ == "__main__":

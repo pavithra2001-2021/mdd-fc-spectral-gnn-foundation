@@ -1,59 +1,97 @@
-# PAPER TABLES (S4-excluded; all values computed from result files)
+# Current manuscript and supplementary table mapping
 
-Site S4 was excluded before cohort construction because the data provider identified it as a duplicate of Site S14. Site S14 remains included.
+All values are aggregate and reflect the S4-excluded analysis. Site S14 is
+retained. REST-meta-MDD totals are 1,256 participants across 14 sites: 690 MDD
+and 566 controls. C190 contains 570 participants and C230 contains 686.
 
-## Table 1. Datasets and cohorts
+## Main Table 3 - cohort summary
 
-| Dataset | Cohort | N | Cases | Controls | Sites | Timepoints | Atlas | Pipelines |
-|:---|:---|:---|:---|:---|:---|:---|:---|:---|
-| REST-meta-MDD | C190 | 570 | 303 | 267 | 7 | 190 | AAL-116 | non-GSR + GSR |
-| REST-meta-MDD | C230 | 686 | 387 | 299 | 7 | 230 | AAL-116 | non-GSR + GSR |
-| ABIDE-I | pooled (QC) | 641 | 292 | 349 | 13 | 151-295 | AAL-116 | non-GSR + GSR |
+Source: `MainTable3_cohort_summary.csv`.
 
-## Table 2. Naive vs autocorrelation-corrected signal-mode counts [median (IQR)]
+| Dataset | Cohort | N | Cases | Controls | Sites | Timepoints |
+|---|---|---:|---:|---:|---:|---:|
+| REST-meta-MDD | C190 | 570 | 303 | 267 | 7 | 190 |
+| REST-meta-MDD | C230 | 686 | 387 | 299 | 7 | 230 |
+| ABIDE-I | pooled | 641 | 292 | 349 | 13 | 151-295 |
 
-| Dataset | Pipeline | Atlas | Cohort | Naive_MP | Corrected_99 | Corrected_95 | Corrected_max |
-|:---|:---|:---|:---|:---|:---|:---|:---|
-| REST-meta-MDD | non-GSR | AAL-116 | C190 | 8 (7-8) | 4 (3-5) | 6 (5-7) | 3 (3-4) |
-| REST-meta-MDD | non-GSR | AAL-116 | C230 | 8 (7-9) | 4 (3-5) | 6 (5-7) | 3 (3-4) |
-| REST-meta-MDD | GSR | AAL-116 | C190 | 9 (9-10) | 6 (5-6) | 8 (7-8) | 5 (4-5) |
-| REST-meta-MDD | GSR | AAL-116 | C230 | 10 (10-11) | 6 (6-7) | 8 (7-9) | 5 (5-6) |
-| REST-meta-MDD | non-GSR | Power-264 | C190 | 13 (12-14) | 7 (6-7) | 10 (10-11) | 5 (4-6) |
-| REST-meta-MDD | non-GSR | Power-264 | C230 | 14 (13-15) | 7 (6-7) | 11 (10-11) | 5 (4-6) |
-| ABIDE-I | non-GSR | AAL-116 | pooled | 7 (6-8) | 4 (3-5) | 6 (4-6) | 3 (2-4) |
-| ABIDE-I | GSR | AAL-116 | pooled | 10 (9-11) | 6 (5-7) | 8 (7-9) | 5 (4-6) |
+## Main Table 4 - naive and corrected counts
 
-## Table 3. Null-control false-positive modes
+Source: `MainTable4_naive_corrected_counts.csv`. The CSV retains separate REST
+cohort rows; the manuscript compacts identical or adjacent cohort values into
+ranges. Values are median (IQR).
 
-| Null | Source | Naive_modes | Corrected_modes | Note |
-|:---|:---|:---|:---|:---|
-| i.i.d. Gaussian | ABIDE control | 0.0 | 1 | corrected ~ naive; no false modes |
-| AR(1) temporal | ABIDE control | 6.0 | 2 | naive fabricates modes; corrected rejects |
-| AR(1) pure noise (rho=0.78) | Parallel Analysis sanity | 22.0 | phase=0.0, AR1=0.0 | iid-null PA fabricates ~22; autocorr-aware PA=0 |
+| Dataset/condition | Naive | Pooled Q0.95 | Pooled Q0.99 | Pooled global max |
+|---|---:|---:|---:|---:|
+| REST C190, non-GSR, AAL-116 | 8 (7-8) | 6 (5-7) | 4 (3-5) | 3 (3-4) |
+| REST C230, non-GSR, AAL-116 | 8 (7-9) | 6 (5-7) | 4 (3-5) | 3 (3-4) |
+| REST, GSR, AAL-116 | 9-10 | 8 (7-9) | 6 (5-7) | 5 (4-6) |
+| REST, non-GSR, Power-264 | 13-14 | 10-11 | 7 (6-7) | 5 (4-6) |
+| ABIDE-I, non-GSR, AAL-116 | 7 (6-8) | 6 (4-6) | 4 (3-5) | 3 (2-4) |
+| ABIDE-I, GSR, AAL-116 | 10 (9-11) | 8 (7-9) | 6 (5-7) | 5 (4-6) |
 
-## Table 4. Scan-length sensitivity (within-subject, bootstrap 95% CI)
+## Supplementary Table S1 - null controls
 
-| Dataset | Analysis | N | Mean_delta_modes | CI95 | Frac_fewer | Across_subj_rho_count_vs_T |
-|:---|:---|:---|:---|:---|:---|:---|
-| REST-meta-MDD | within-subject 230->190 (first-190 window) | 686 | -0.36 | [-0.41, -0.31] | 0.37 | n/a (fixed T per cohort) |
-| ABIDE-I (non-GSR) | within-subject truncate->150 TR | 284 | -0.87 | [-0.98, -0.75] | 0.64 | 0.19 |
+Source: `SupplementaryTableS1_null_controls.csv`.
 
-## Table 5. Variance explained (eta^2): site vs diagnosis
+| Null | Source | Naive | Corrected |
+|---|---|---:|---:|
+| i.i.d. Gaussian | control | 0 | 1 |
+| AR(1) temporal | control | 6 | 2 |
+| AR(1) pure noise | parallel analysis | 22 | 0 |
 
-| Dataset | eta2_site | eta2_diagnosis | eta2_dx_within_site |
-|:---|:---|:---|:---|
-| REST-meta-MDD (non-GSR) | 0.077 | 0.0071 | 0.0045 |
-| ABIDE-I (non-GSR) | 0.199 | 0.0006 | 0.0032 |
-| ABIDE-I (GSR) | 0.436 | 0.0012 | 0.0072 |
+## Supplementary Table S2 - maximum-statistic comparator
 
-## Table 6. External replication on ABIDE (non-GSR)
+Source: `SupplementaryTableS2_maximum_statistic_comparator.csv`, derived from
+`safe_outputs/aggregate/part1_rankwise_summary.json`.
 
-| Claim | REST_meta_MDD | ABIDE |
-|:---|:---|:---|
-| Corrected dimensionality (median, non-GSR) | 4 | 4 |
-| Naive over-count (%, non-GSR) | 46.1 | 50.0 |
-| eta2 site (non-GSR) | 0.077 | 0.199 |
-| eta2 diagnosis (non-GSR) | 0.0071 | 0.0006 |
-| Scan-length: shorter -> fewer modes | yes (within-subj) | yes (within-subj + rho) |
+| Condition | n | Pooled Q0.99 | K_FWER |
+|---|---:|---:|---:|
+| AAL-116 non-GSR | 293 | 4 (1) | 4 (1) |
+| AAL-116 GSR | 289 | 6 (1) | 5 (1) |
+| Power-264 non-GSR | 290 | 7 (1) | 5 (2) |
 
-_Footnote: Site S4 is excluded and Site S14 retained. Corrected count is reported across thresholds, atlases, and pipelines. Participant-level consortium data and outputs are not distributed._
+## Supplementary Table S3 - effective sample size
+
+Source: `SupplementaryTableS3_effective_sample_size_comparison.csv`, derived
+from `safe_outputs/aggregate/part2_effdof_summary.json`.
+
+| Condition | n | rho | T_eff edge | T_eff xDF | nominal T |
+|---|---:|---:|---:|---:|---:|
+| AAL-116 non-GSR | 1,256 | 0.76 | 60 | 44 | 230 |
+| Power-264 non-GSR | 1,169 | 0.92 | 73 | 46 | 230 |
+| AAL-116 GSR | 1,256 | 0.89 | 72 | 46 | 230 |
+| Pooled | 3,681 | 0.83 | - | - | - |
+
+## Supplementary Table S4 - scan-length sensitivity
+
+Source: `SupplementaryTableS4_scan_length_sensitivity.csv`.
+
+| Dataset | n | Mean delta (95% CI) |
+|---|---:|---:|
+| REST-meta-MDD, C230 to 190 | 686 | -0.36 [-0.41, -0.31] |
+| ABIDE-I, truncate to 150 | 284 | -0.87 [-0.98, -0.75] |
+
+## Supplementary Table S5 - site/diagnosis variance
+
+Source: `SupplementaryTableS5_site_diagnosis_variance.csv`.
+
+| Dataset | eta2 site | omega2 site | eta2 diagnosis | omega2 diagnosis | permutation p |
+|---|---:|---:|---:|---:|---:|
+| REST-meta-MDD (non-GSR) | 0.077 | 0.067 | 0.0071 | 0.0063 | 0.010 |
+| ABIDE-I (non-GSR) | 0.199 | 0.184 | 0.0006 | <0 | 0.61 |
+| ABIDE-I (GSR) | 0.436 | - | 0.0012 | - | - |
+
+## Supplementary Table S6 - ABIDE directional comparison
+
+Source: `SupplementaryTableS6_abide_directional_comparison.csv`.
+
+| Finding | REST-meta-MDD | ABIDE-I |
+|---|---:|---:|
+| Corrected dimensionality (median) | 4 | 4 |
+| Corrected reduction (%) | 46.1 | 50.4 |
+| eta2 site | 0.077 | 0.199 |
+| eta2 diagnosis | 0.0071 | 0.0006 |
+| Shorter to fewer modes | yes | yes |
+
+`sitewise_participant_counts.csv` is an additional DUA-safe aggregate audit
+table; it is not assigned a manuscript table number.

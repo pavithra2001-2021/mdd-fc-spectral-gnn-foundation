@@ -1,79 +1,147 @@
-# Execution order
+# Execution order for v1.0.1
 
-Participant-level REST-meta-MDD data and derived participant-level outputs are not
-distributed because redistribution is prohibited by the applicable Data Use Agreement.
-Authorized users can regenerate these outputs locally using the supplied code and data
-obtained through the approved access process.
+This workflow corresponds to the final manuscript and supplement. Site S4 is
+excluded before cohort construction because it duplicates Site S14; Site S14 is
+retained. Master seed: `20260629`.
 
-Site S4 was excluded before cohort construction because the data provider identified it
-as a duplicate of Site S14. Site S14 is retained. The exclusion is implemented in the
-file-listing and downstream table-loading steps, so provider-delivered source files do
-not need to be deleted locally.
+Participant-level REST-meta-MDD data and derived participant-level outputs are
+not distributed. Protected-data steps must be run only after obtaining the source
+data from the original providers through their approved access procedures.
 
-The full pipeline, in order. `README.md` covers the short version. Master seed
-`20260629` throughout; steps 1–3 need no raw data.
-
-## 1. Environment
+## 1. Environment and public smoke test
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 python tests/test_smoke.py
 ```
 
-The smoke test covers the MP edges, FC construction, and phase randomization, and checks
-that under AR(1) noise the corrected edge lands above the naive edge.
+The smoke test covers FC construction, the naive MP reference edge, Fourier
+phase randomization, the surrogate threshold, and explicit S4 exclusion/S14
+retention.
 
-## 2. Synthetic simulations
-
-| Script | Produces |
-|---|---|
-| `simulations/sim_min.py` | null and planted-rank grid, `sim_min_results.json` |
-| `simulations/sim_signal.py` | planted-signal recovery, `sim_signal_results.json` |
-| `simulations/sim_R100.py` | expanded R=100 grid |
-| `simulations/sim_validation.py` | null-control validation stream |
-| `src/part3_calibration.py` | Gaussian-tail rank-wise BH calibration grid |
-
-## 3. Figures from bundled aggregate and synthetic outputs
+## 2. Public synthetic analyses
 
 ```bash
-python figures/regenerate_review_figures_20260729.py \
-    --project-root . --output-dir figures/out --report-dir figures/out --figures 1,2,5,6
+python simulations/sim_min.py
+python simulations/sim_signal.py
+python simulations/sim_R100.py
+python simulations/sim_validation.py
+python src/part3_calibration.py
 ```
 
-Figures 1, 2, 5, and 6 regenerate from the public package. Figure 3 uses a
-representative participant-level REST-meta-MDD eigenspectrum and is deliberately not
-distributed; authorized users regenerate its input locally after step 4 and then run
-`figures/generate_fig03_fig05_clear_ieee.py`. Figures 4 and 7–12 need the per-subject
-tables written in step 4.
+These produce null-control, planted-rank, surrogate-count sensitivity, and
+rank-wise sensitivity outputs from synthetic data only.
 
-## 4. Per-subject analysis
+## 3. Figures reproducible from public material
 
-Requires the consortium derivatives.
+```bash
+python figures/regenerate_manuscript_figures.py \
+  --project-root . --figures all-public
+```
+
+This regenerates current Figures 1, 2, 3, and 6 into `run/figures/`:
+
+- Figure 1: six-stage estimator and separate evaluation ribbon.
+- Figure 2: autocorrelation/noise-spectrum mechanism.
+- Figure 3: null controls and estimator comparison.
+- Figure 6: simulation calibration and planted-rank recovery.
+
+## 4. Protected REST-meta-MDD participant-level analysis
 
 ```bash
 export MDD_FC_RESULTS_ROOT=/path/to/REST-meta-MDD/Results
 export MDD_FC_RUN_DIR=./run
+
 python src/rmt_corrected.py
 ```
 
-Writes the per-subject naive and corrected counts to `$MDD_FC_CORR_DIR`, which defaults
-to `$MDD_FC_RUN_DIR/01_results`.
+The analysis enumerates source files, excludes every S4 path before cohort
+construction, verifies that S14 remains, constructs participant FC matrices, and
+writes participant-level results under `$MDD_FC_RUN_DIR`. These outputs must not
+be added to the public repository.
 
-## 5. Comparators, bridges, and statistics
-
-```bash
-python src/part1_rankwise.py      # original fixed samples; S4 removed, yielding n=293/290/289
-python src/part2_effdof.py        # effective-DOF bridge
-python src/stats_site_dx.py       # site vs diagnosis: eta2, omega2, mixed model, permutation
-python src/revision_verify.py     # ABIDE truncation eligibility, reduction %, ICCs, motion
-```
-
-## 6. Secondary GNN probe
-
-Optional. The probe is untrained: it reports perturbation sensitivity, not classification
-or generalization performance.
+## 5. Comparators and effective-sample-size bridge
 
 ```bash
-python src/gnn/driver_gnn.py
-python src/gnn/gnn_summary.py
+python src/part1_rankwise.py
+python src/part2_effdof.py
 ```
+
+- `part1_rankwise.py` reproduces the fixed comparator samples with S4 rows
+  removed without replacement, yielding `n=293/289/290` for AAL-116 non-GSR,
+  AAL-116 GSR, and Power-264 non-GSR.
+- `part2_effdof.py` produces participant-level effective-sample-size results;
+  only its aggregate summary is public.
+
+## 6. Site, diagnosis, scan length, robustness, and ABIDE-I
+
+```bash
+python src/stats_site_dx.py
+python src/revision_verify.py
+```
+
+These commands produce the site/diagnosis summaries, mixed-model and permutation
+checks, within-participant scan-length analyses, ABIDE-I directional comparison,
+motion sensitivity, and atlas/preprocessing robustness summaries. ABIDE-I source
+derivatives must be obtained from the Preprocessed Connectomes Project under its
+provider terms.
+
+## 7. Current figures requiring protected inputs
+
+Prepare a local directory such as `run/figure_inputs/` containing the outputs
+generated by the preceding authorized-data steps. Depending on the requested
+figures, the workflow expects:
+
+```text
+fig04_representative_spectrum.csv
+corrected_per_subject_AAL_nonGSR.csv
+corrected_per_subject_AAL116_GSR.csv
+corrected_per_subject_Power264_nonGSR.csv
+corrected_within_subject_230to190_AAL_nonGSR.csv
+abide_per_subject_nonGSR.csv
+abide_per_subject_GSR.csv
+abide_summary.json
+stats_site_dx.json
+part2_effective_dof.csv
+```
+
+Then run:
+
+```bash
+python figures/regenerate_manuscript_figures.py \
+  --project-root . \
+  --protected-input-dir run/figure_inputs \
+  --figures 4,5,7,8,9,S1,S2
+```
+
+Figure 4 and its participant-level spectrum input remain local and must not be
+redistributed. The other generated PDFs are non-identifying group-level figures;
+the authoritative DUA-safe renderings are included under `figures/final/`.
+
+## 8. Current table mapping
+
+The DUA-safe aggregate tables are already stored under
+`safe_outputs/paper_tables/`:
+
+| Current item | File |
+|---|---|
+| Main Table 3 | `MainTable3_cohort_summary.csv` |
+| Main Table 4 | `MainTable4_naive_corrected_counts.csv` |
+| Supplementary Table S1 | `SupplementaryTableS1_null_controls.csv` |
+| Supplementary Table S2 | `SupplementaryTableS2_maximum_statistic_comparator.csv` |
+| Supplementary Table S3 | `SupplementaryTableS3_effective_sample_size_comparison.csv` |
+| Supplementary Table S4 | `SupplementaryTableS4_scan_length_sensitivity.csv` |
+| Supplementary Table S5 | `SupplementaryTableS5_site_diagnosis_variance.csv` |
+| Supplementary Table S6 | `SupplementaryTableS6_abide_directional_comparison.csv` |
+
+`safe_outputs/paper_tables/TABLES.md` records the displayed manuscript values and
+the mapping from detailed aggregate CSVs to compact manuscript rows.
+
+## 9. Public-release boundary
+
+Before publishing any regenerated package, exclude all participant-level tables,
+subject identifiers, representative spectrum data, ROI time series, FC matrices,
+phenotypic rows, eligibility lists, provider source files, credentials, private
+paths, backups, and manuscript drafts. Only the aggregate summaries, tables,
+source code, synthetic materials, configuration, instructions, and non-identifying
+figures in the audited release manifest are public.

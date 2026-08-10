@@ -299,7 +299,7 @@ def modes_icon(c: canvas.Canvas, x, y):
         c.circle(xp(x + px0), yp(y + val), 1.8, stroke=0, fill=1)
     # Sits above the stems rather than on the threshold line, which would
     # collide with the markers; the short dash keeps it readable as a key.
-    label = "corrected edge"
+    label = "surrogate threshold"
     label_w = pdfmetrics.stringWidth(label, REGULAR, 4.8) / SX
     text(c, x + 1.26, y + 1.08, label, 4.8, GREEN, REGULAR, "right")
     key_right = x + 1.26 - label_w - 0.06
@@ -328,14 +328,13 @@ def evaluation_ribbon(c: canvas.Canvas):
     )
     text(c, divider1 + 0.14, y + 0.20, "site / diagnosis / motion", 5.0, MID)
     text(c, divider2 + 0.14, y + 0.47, "EXTERNAL  ABIDE-I directional comparison", 5.0, GREEN, BOLD)
-    text(c, divider2 + 0.14, y + 0.20, "SECONDARY  untrained GNN probe (not a classifier)", 4.7, MID)
 
 
 def build(output_pdf: Path):
     output_pdf.parent.mkdir(parents=True, exist_ok=True)
     c = canvas.Canvas(str(output_pdf), pagesize=(PAGE_W, PAGE_H), pageCompression=1)
     c.setTitle("Autocorrelation-aware resolvable graph-spectral dimensionality pipeline")
-    c.setAuthor("Pavithra N. and Jaisankar N.")
+    c.setAuthor("Pavithra N. and N. Jaisankar")
     c.setSubject("Original vector overview diagram for IEEE Access manuscript")
 
     text(c, 0.15, 4.62, "EMPIRICAL INPUT", 5.2, BLUE, BOLD)
@@ -354,7 +353,7 @@ def build(output_pdf: Path):
         "FC construction",
         "Phase-randomized\nsurrogate null",
         "Surrogate spectra",
-        "Corrected edge",
+        "Surrogate threshold",
         "Resolvable modes",
     ]
     edges = [BLUE, BLUE, ORANGE, ORANGE, ORANGE, GREEN]
@@ -373,7 +372,7 @@ def build(output_pdf: Path):
     c.line(xp(src_x), yp(branch_y), xp(dst_x), yp(branch_y))
     arrow(c, dst_x, branch_y, dst_x, 1.20, BLUE, 0.7, 0.07)
 
-    # Stage 6 compares the empirical spectrum against the corrected edge.
+    # Stage 6 compares the empirical spectrum against the surrogate threshold.
     top_y = 4.36
     emp_x, cmp_x = xs[1] + 0.88, xs[5] + 0.88
     set_stroke(c, NAVY, 0.7)
@@ -400,12 +399,12 @@ def build(output_pdf: Path):
 
     threshold_icon(c, xs[4] + 0.23, 2.40)
     text(c, xs[4] + 0.88, 2.05, "pooled 99th percentile", 5.25, INK, BOLD, "center")
-    text(c, xs[4] + 0.88, 1.74, "corrected λ+ = Q0.99", 5.5, ORANGE, BOLD, "center")
-    text(c, xs[4] + 0.88, 1.46, "naive MP: reference", 5.0, MID, REGULAR, "center")
+    text(c, xs[4] + 0.88, 1.74, "pooled Q0.99 threshold", 5.5, ORANGE, BOLD, "center")
+    text(c, xs[4] + 0.88, 1.46, "MP upper edge: reference", 5.0, MID, REGULAR, "center")
 
     modes_icon(c, xs[5] + 0.23, 2.40)
     text(c, xs[5] + 0.88, 2.05, "compare empirical spectrum", 5.0, INK, BOLD, "center")
-    text(c, xs[5] + 0.88, 1.74, "Kcorr = modes above edge", 5.25, GREEN, BOLD, "center")
+    text(c, xs[5] + 0.88, 1.74, "Kcorr = modes > threshold", 5.25, GREEN, BOLD, "center")
     text(c, xs[5] + 0.88, 1.46, "null-dependent count", 5.1, MID, REGULAR, "center")
 
     evaluation_ribbon(c)

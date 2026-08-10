@@ -1,4 +1,0 @@
-Null,Source,Naive_modes,Corrected_modes,Note
-i.i.d. Gaussian,ABIDE control,0.0,1,corrected ~ naive; no false modes
-AR(1) temporal,ABIDE control,6.0,2,naive fabricates modes; corrected rejects
-AR(1) pure noise (rho=0.78),Parallel Analysis sanity,22.0,"phase=0.0, AR1=0.0",iid-null PA fabricates ~22; autocorr-aware PA=0

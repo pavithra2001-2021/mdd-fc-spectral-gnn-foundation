@@ -1,6 +1,0 @@
-Claim,REST_meta_MDD,ABIDE
-"Corrected dimensionality (median, non-GSR)",4,4
-"Naive over-count (%, non-GSR)",46.1,50.0
-eta2 site (non-GSR),0.077,0.199
-eta2 diagnosis (non-GSR),0.0071,0.0006
-Scan-length: shorter -> fewer modes,yes (within-subj),yes (within-subj + rho)

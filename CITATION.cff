@@ -1,23 +1,29 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite it as below."
-title: "Autocorrelation-Aware Estimation of Resolvable Graph-Spectral Dimensionality in Multi-Site Resting-State fMRI"
+message: "If you use this reproducibility package, please cite the versioned Zenodo release."
+title: 'Reproducibility package for "Autocorrelation-Aware Estimation of Resolvable Graph-Spectral Dimensionality in Multi-Site Resting-State fMRI"'
 abstract: >-
-  Analysis and figure-generation code for the manuscript of the same title. Estimates an
-  autocorrelation-aware upper edge for the functional-connectivity eigenspectrum from
-  per-ROI Fourier phase-randomized surrogates, with a formal per-surrogate-maximum
-  comparator and the accompanying null controls, planted-rank simulations, effective-DOF,
-  scan-length, and site-versus-diagnosis analyses. Participant-level consortium
-  derivatives are not redistributed.
+  This record is the reproducibility package supporting the manuscript
+  "Autocorrelation-Aware Estimation of Resolvable Graph-Spectral Dimensionality
+  in Multi-Site Resting-State fMRI." It contains analysis and figure-generation
+  code, simulations, configuration and environment information, reproducibility
+  instructions, and permitted non-identifying aggregate and statistical outputs.
+  It does not redistribute participant-level REST-meta-MDD data, restricted
+  participant-level derivatives, subject identifiers, ROI time series, or
+  functional-connectivity matrices. Protected source data must be obtained from
+  the original providers through their approved access procedures.
 type: software
-version: 1.0.0
+version: "1.0.1"
+date-released: 2026-08-10
 license: MIT
 repository-code: "https://github.com/pavithra2001-2021/mdd-fc-spectral-gnn-foundation"
 authors:
   - given-names: Pavithra
-    family-names: "N"
+    family-names: "N."
+    orcid: "https://orcid.org/0009-0003-5228-6194"
     affiliation: "School of Advanced Sciences, Vellore Institute of Technology, Vellore, India"
-  - given-names: Jaisankar
-    family-names: "N"
+  - given-names: "N."
+    family-names: Jaisankar
+    orcid: "https://orcid.org/0000-0002-8845-1302"
     affiliation: "School of Computer Science and Engineering, Vellore Institute of Technology, Vellore, India"
 keywords:
   - functional connectivity

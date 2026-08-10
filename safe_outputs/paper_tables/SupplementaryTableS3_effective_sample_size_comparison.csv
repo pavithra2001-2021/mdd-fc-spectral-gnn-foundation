@@ -1,0 +1,5 @@
+Condition,N,Spearman_rho,T_eff_edge_median,T_eff_xDF_median,Nominal_T_median
+AAL-116 non-GSR,1256,0.76,60,44,230
+Power-264 non-GSR,1169,0.92,73,46,230
+AAL-116 GSR,1256,0.89,72,46,230
+Pooled,3681,0.83,,,

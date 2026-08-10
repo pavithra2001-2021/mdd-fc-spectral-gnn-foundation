@@ -1,11 +1,10 @@
-"""Regenerate the manuscript figures from the locked saved outputs.
+"""Regenerate figures for the final manuscript and supplement.
 
-Plotting only, except for:
-  * a one-subject eigenspectrum CSV prepared separately for Figure 3; and
-  * deterministic summary/CI calculations from already saved participant rows.
-
-No surrogate ensemble, participant inclusion, or upstream scientific analysis
-is rerun here.
+Figures 1, 2, 3, and 6 use only public or synthetic inputs bundled with
+the repository. Figure 4 is intentionally not distributed because its
+representative eigenspectrum is a participant-level REST-meta-MDD
+derivative. Figures 5 and 7-9 and Supplementary Figures S1-S2 require
+locally regenerated protected participant-level inputs.
 """
 
 from __future__ import annotations
@@ -13,6 +12,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 from pathlib import Path
 
 import matplotlib
@@ -24,6 +24,10 @@ from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 import numpy as np
 import pandas as pd
 from scipy.stats import spearmanr
+
+from generate_fig01_pipeline_ieee import build as build_figure_1
+from generate_fig04_fig06_ieee import figure4 as draw_figure_4
+from generate_fig04_fig06_ieee import figure6 as draw_figure_6
 
 
 BLUE = "#0072B2"
@@ -177,87 +181,6 @@ def arrow(
     )
 
 
-def figure_1(output_dir: Path) -> None:
-    fig, ax = plt.subplots(figsize=(7.16, 2.65))
-    ax.set_xlim(0, 12)
-    ax.set_ylim(0, 4)
-    ax.axis("off")
-
-    dims = (2.0, 1.08)
-    boxes = {
-        "roi": (0.10, 1.46),
-        "fc": (2.58, 2.64),
-        "sur": (2.58, 0.24),
-        "eig": (5.05, 0.24),
-        "edge": (7.52, 0.24),
-        "kc": (9.90, 1.46),
-    }
-    box(ax, boxes["roi"], dims, "ROI time\nseries", PALE_BLUE, BLUE)
-    box(
-        ax,
-        boxes["fc"],
-        dims,
-        "FC construction\n+ empirical\nspectrum",
-        PALE_BLUE,
-        BLUE,
-    )
-    box(
-        ax,
-        boxes["sur"],
-        dims,
-        "Per-ROI Fourier\nphase-\nrandomized\nsurrogates",
-        PALE_ORANGE,
-        ORANGE,
-    )
-    box(
-        ax,
-        boxes["eig"],
-        dims,
-        "Surrogate FC\neigenspectra",
-        PALE_ORANGE,
-        ORANGE,
-    )
-    box(
-        ax,
-        boxes["edge"],
-        dims,
-        "Pooled corrected\nspectral edge",
-        PALE_ORANGE,
-        ORANGE,
-    )
-    box(
-        ax,
-        boxes["kc"],
-        dims,
-        "$K_{corr}$\nresolvable-mode\ncount",
-        PALE_TEAL,
-        TEAL,
-    )
-
-    cy = lambda key: boxes[key][1] + dims[1] / 2
-    left = lambda key: boxes[key][0]
-    right = lambda key: boxes[key][0] + dims[0]
-
-    arrow(ax, (right("roi"), cy("roi") + 0.16), (left("fc"), cy("fc")))
-    arrow(ax, (right("roi"), cy("roi") - 0.16), (left("sur"), cy("sur")))
-    arrow(ax, (right("sur"), cy("sur")), (left("eig"), cy("eig")), ORANGE)
-    arrow(ax, (right("eig"), cy("eig")), (left("edge"), cy("edge")), ORANGE)
-    arrow(
-        ax,
-        (right("edge"), cy("edge")),
-        (left("kc") + 0.35, boxes["kc"][1]),
-        ORANGE,
-    )
-    arrow(
-        ax,
-        (right("fc"), cy("fc")),
-        (left("kc") + 0.35, boxes["kc"][1] + dims[1]),
-        BLUE,
-        connectionstyle="angle3,angleA=0,angleB=-90",
-    )
-    save_figure(fig, output_dir, "Fig01_architecture_pipeline")
-
-
 def _figure2_row(
     axes: list[plt.Axes],
     row_color: str,
@@ -356,7 +279,7 @@ def _figure2_row(
         ax_spec.text(
             corrected_edge + 0.05,
             1.10,
-            "corrected edge",
+            "surrogate threshold",
             ha="left",
             va="bottom",
             fontsize=7.2,
@@ -409,7 +332,7 @@ def _figure2_row(
     despine(ax_spec)
 
 
-def figure_2(output_dir: Path) -> None:
+def figure_2_mechanism(output_dir: Path) -> None:
     fig = plt.figure(figsize=(7.16, 3.55))
     grid = fig.add_gridspec(
         2,
@@ -457,11 +380,11 @@ def figure_2(output_dir: Path) -> None:
                     linewidth=1.1,
                 )
             )
-    save_figure(fig, output_dir, "Fig02_mechanism")
+    save_figure(fig, output_dir, "Fig02_autocorrelation_noise_spectrum_mechanism")
 
 
-def figure_3(input_dir: Path, output_dir: Path) -> None:
-    d = pd.read_csv(input_dir / "fig03_representative_spectrum.csv")
+def figure_4_representative_spectrum(input_dir: Path, output_dir: Path) -> None:
+    d = pd.read_csv(input_dir / "fig04_representative_spectrum.csv")
     rank = d["rank"].to_numpy()
     eig = d["eigenvalue"].to_numpy()
     naive = float(d["naive_edge"].iloc[0])
@@ -485,14 +408,14 @@ def figure_3(input_dir: Path, output_dir: Path) -> None:
         color=ORANGE,
         linestyle="--",
         linewidth=1.5,
-        label=f"naive MP edge = {naive:.2f}",
+        label=f"MP upper edge = {naive:.2f}",
     )
     ax.axhline(
         corrected,
         color=TEAL,
         linestyle="-.",
         linewidth=1.5,
-        label=f"corrected 99th edge = {corrected:.2f}",
+        label=f"pooled Q0.99 threshold = {corrected:.2f}",
     )
     ax.plot(
         rank[above],
@@ -500,7 +423,7 @@ def figure_3(input_dir: Path, output_dir: Path) -> None:
         "s",
         markersize=5.2,
         color=TEAL,
-        label=f"modes above corrected edge (n={int(above.sum())})",
+        label=f"modes above threshold (n={int(above.sum())})",
     )
     ax.set_yscale("log")
     ax.set_xlim(0.5, rank.max() + 1.5)
@@ -510,16 +433,16 @@ def figure_3(input_dir: Path, output_dir: Path) -> None:
     ax.legend(frameon=False, loc="upper right", fontsize=7.8)
     despine(ax)
     fig.tight_layout()
-    save_figure(fig, output_dir, "Fig03_spectrum")
+    save_figure(fig, output_dir, "Fig04_representative_eigenspectrum")
 
 
-def figure_4(input_dir: Path, output_dir: Path) -> None:
+def figure_5_count_distributions(input_dir: Path, output_dir: Path) -> None:
     d = pd.read_csv(input_dir / "corrected_per_subject_AAL_nonGSR.csv")
     cols = [
         ("signal_naive", "naive", ORANGE),
-        ("signal_corr95", "corr 95th", BLUE),
-        ("signal_corr99", "corr 99th", TEAL),
-        ("signal_corrmax", "corr max", GREY),
+        ("signal_corr95", "pooled .95", BLUE),
+        ("signal_corr99", "pooled .99", TEAL),
+        ("signal_corrmax", "global max", GREY),
     ]
     fig, axes = plt.subplots(1, 2, figsize=(7.16, 3.05), sharey=True)
     rng = np.random.default_rng(SEED)
@@ -571,11 +494,11 @@ def figure_4(input_dir: Path, output_dir: Path) -> None:
         despine(ax)
     axes[0].set_ylabel("modes above threshold")
     fig.tight_layout(w_pad=2.0)
-    save_figure(fig, output_dir, "Fig04_naive_vs_corrected_counts")
+    save_figure(fig, output_dir, "Fig05_naive_corrected_distributions")
 
 
-def figure_5(input_dir: Path, output_dir: Path) -> None:
-    values = json.loads((input_dir / "fig05_locked_plot_values.json").read_text())
+def figure_6_simulation(input_dir: Path, output_dir: Path) -> None:
+    values = json.loads((input_dir / "fig06_locked_plot_values.json").read_text())
     a = values["panel_a"]
     b = values["panel_b"]
     c = values["panel_c"]
@@ -695,14 +618,15 @@ def figure_5(input_dir: Path, output_dir: Path) -> None:
 
     for ax in axes:
         despine(ax)
-    save_figure(fig, output_dir, "Fig05_simulation_ieee")
+    save_figure(fig, output_dir, "Fig06_simulation_calibration_rank_recovery")
 
 
-def figure_6(input_dir: Path, output_dir: Path) -> None:
+def figure_3_null_controls(input_dir: Path, output_dir: Path) -> None:
     pa = json.loads((input_dir / "pa_comparison_summary.json").read_text())
     med = pa["AAL116_nonGSR"]["C190"]["medians_iqr"]
-    labels = ["naive-MP", "PA-iid", "PA-phase", "PA-AR1", "corrected-MP"]
-    values = [float(med[k]["median"]) for k in labels]
+    keys = ["naive-MP", "PA-iid", "PA-phase", "PA-AR1", "corrected-MP"]
+    labels = ["naive MP", "PA-iid", "PA-phase", "PA-AR1", "surrogate Q0.99"]
+    values = [float(med[k]["median"]) for k in keys]
     colors = [ORANGE, "#E69F00", BLUE, TEAL, NAVY]
 
     fig, axes = plt.subplots(1, 3, figsize=(7.16, 2.65))
@@ -719,7 +643,6 @@ def figure_6(input_dir: Path, output_dir: Path) -> None:
             ["naive", "corrected"],
             pair,
             color=[ORANGE, TEAL],
-            hatch=["//", ".."],
             width=0.58,
         )
         for rect, value in zip(bars, pair):
@@ -742,7 +665,6 @@ def figure_6(input_dir: Path, output_dir: Path) -> None:
         values,
         color=colors,
         width=0.70,
-        hatch=["//", "", "..", "\\\\", ""],
     )
     for rect, value in zip(bars, values):
         axes[2].text(
@@ -771,10 +693,12 @@ def figure_6(input_dir: Path, output_dir: Path) -> None:
             linewidth=1.0,
         )
     )
-    save_figure(fig, output_dir, "Fig05_null_controls_PA")
+    save_figure(fig, output_dir, "Fig03_null_controls_estimator_comparison")
 
 
-def figure_7(input_dir: Path, output_dir: Path, report_dir: Path) -> None:
+def figure_7_scan_length(
+    input_dir: Path, output_dir: Path, report_dir: Path
+) -> None:
     trunc = pd.read_csv(
         input_dir / "corrected_within_subject_230to190_AAL_nonGSR.csv"
     )
@@ -810,10 +734,10 @@ def figure_7(input_dir: Path, output_dir: Path, report_dir: Path) -> None:
     if not np.allclose(sums.to_numpy(), 100.0):
         raise RuntimeError(f"Figure 7 percentages do not sum to 100: {sums}")
     verify.to_csv(
-        report_dir / "FIGURE7_COUNTS_AND_PERCENTAGES_20260729.csv", index=False
+        report_dir / "Fig07_scan_length_counts_percentages.csv", index=False
     )
     md = [
-        "# Figure 7 counts and percentages - 2026-07-29",
+        "# Figure 7 scan-length counts and percentages",
         "",
         f"All truncation conditions use the same {len(trunc)} C230 participants.",
         "",
@@ -856,7 +780,7 @@ def figure_7(input_dir: Path, output_dir: Path, report_dir: Path) -> None:
     for label in bin_labels:
         md.append(f"| {label} | {int(bin_counts.loc[label])} |")
     md.extend(["", f"Total ABIDE participants: {int(bin_counts.sum())}.", ""])
-    (report_dir / "FIGURE7_COUNTS_AND_PERCENTAGES_20260729.md").write_text(
+    (report_dir / "Fig07_scan_length_counts_percentages.md").write_text(
         "\n".join(md), encoding="utf-8"
     )
 
@@ -974,10 +898,10 @@ def figure_7(input_dir: Path, output_dir: Path, report_dir: Path) -> None:
     axes[1].set_ylim(0, 9)
     panel(axes[1], "B", x=-0.17)
     despine(axes[1])
-    save_figure(fig, output_dir, "Fig07_scanlength_ieee")
+    save_figure(fig, output_dir, "Fig07_scan_length_dependence")
 
 
-def figure_8(input_dir: Path, output_dir: Path) -> None:
+def figure_8_site_diagnosis(input_dir: Path, output_dir: Path) -> None:
     """Regenerate the locked site/diagnosis figure with respectful group labels."""
 
     def eta2(data: pd.DataFrame, metric: str, factor: str) -> float:
@@ -1098,10 +1022,10 @@ def figure_8(input_dir: Path, output_dir: Path) -> None:
     axes[1].set_title("Diagnostic-group comparison")
     panel(axes[1], "B")
     despine(axes[1])
-    save_figure(fig, output_dir, "Fig07_site_vs_diagnosis")
+    save_figure(fig, output_dir, "Fig08_site_vs_diagnosis")
 
 
-def figure_9(input_dir: Path, output_dir: Path, report_dir: Path) -> None:
+def figure_9_abide(input_dir: Path, output_dir: Path, report_dir: Path) -> None:
     nong = pd.read_csv(input_dir / "abide_per_subject_nonGSR.csv")
     gsr = pd.read_csv(input_dir / "abide_per_subject_GSR.csv")
     valid = nong["naive_MP"] > 0
@@ -1137,7 +1061,7 @@ def figure_9(input_dir: Path, output_dir: Path, report_dir: Path) -> None:
         "median_GSR_minus_nonGSR": d_med,
         "median_difference_bootstrap95": [d_lo, d_hi],
     }
-    (report_dir / "FIGURE9_PAIRED_ANALYSIS_20260729.json").write_text(
+    (report_dir / "Fig09_abide_paired_analysis.json").write_text(
         json.dumps(verification, indent=2), encoding="utf-8"
     )
 
@@ -1211,10 +1135,12 @@ def figure_9(input_dir: Path, output_dir: Path, report_dir: Path) -> None:
     axes[1].legend(frameon=False, loc="upper left", fontsize=6.9)
     panel(axes[1], "B", x=-0.17)
     despine(axes[1])
-    save_figure(fig, output_dir, "Fig08_abide_comparison")
+    save_figure(fig, output_dir, "Fig09_abide_comparison")
 
 
-def figure_10(input_dir: Path, output_dir: Path, report_dir: Path) -> None:
+def figure_s2_robustness(
+    input_dir: Path, output_dir: Path, report_dir: Path
+) -> None:
     specs = [
         (
             "AAL-116 / non-GSR",
@@ -1268,7 +1194,7 @@ def figure_10(input_dir: Path, output_dir: Path, report_dir: Path) -> None:
             }
         )
     pd.DataFrame(rows).drop(columns=["marker", "color"]).to_csv(
-        report_dir / "FIGURE10_ROBUSTNESS_BOOTSTRAP_20260729.csv", index=False
+        report_dir / "FigS2_robustness_bootstrap.csv", index=False
     )
 
     fig, ax = plt.subplots(figsize=(7.16, 2.65))
@@ -1311,12 +1237,17 @@ def figure_10(input_dir: Path, output_dir: Path, report_dir: Path) -> None:
     ax.axvline(0, color=GREY, linestyle=":", linewidth=0.9)
     despine(ax)
     fig.tight_layout()
-    save_figure(fig, output_dir, "Fig09_robustness")
+    save_figure(fig, output_dir, "FigS2_corrected_reduction_robustness")
 
 
-def figure_11(input_dir: Path, output_dir: Path, report_dir: Path) -> None:
-    p2 = pd.read_csv(input_dir / "part2_effective_dof.csv")
-    p3 = pd.read_csv(input_dir / "part3_calibration.csv")
+def figure_s1_effective_dof_rankwise(
+    protected_input_dir: Path,
+    public_input_dir: Path,
+    output_dir: Path,
+    report_dir: Path,
+) -> None:
+    p2 = pd.read_csv(protected_input_dir / "part2_effective_dof.csv")
+    p3 = pd.read_csv(public_input_dir / "part3_calibration.csv")
     valid = p2.dropna(subset=["T_eff_xdf", "T_eff_edge"]).copy()
     rho_all, _ = spearmanr(valid["T_eff_xdf"], valid["T_eff_edge"])
 
@@ -1342,13 +1273,13 @@ def figure_11(input_dir: Path, output_dir: Path, report_dir: Path) -> None:
         )
     v = pd.DataFrame(verification_rows)
     v.to_csv(
-        report_dir / "FIGURE11_CALCULATION_VERIFICATION_20260729.csv",
+        report_dir / "FigS1_calculation_verification.csv",
         index=False,
     )
     lines = [
-        "# Figure 11 calculation verification - 2026-07-29",
+        "# Supplementary Figure S1 calculation verification",
         "",
-        "Content mapping note: this is the effective-DOF/calibration figure that the supplied audit called Figure 12. It remains compiled Figure 11 so continuous manuscript numbering is preserved.",
+        "Content mapping: Supplementary Figure S1 contains the effective-sample-size association and rank-wise sensitivity panels.",
         "",
         "## Panel A",
         "",
@@ -1376,7 +1307,7 @@ def figure_11(input_dir: Path, output_dir: Path, report_dir: Path) -> None:
             f"{row['false_positive_rate']:.2f} | "
             f"[{row['wilson95_low']:.3f}, {row['wilson95_high']:.3f}] |"
         )
-    (report_dir / "FIGURE11_CALCULATION_VERIFICATION_20260729.md").write_text(
+    (report_dir / "FigS1_calculation_verification.md").write_text(
         "\n".join(lines) + "\n", encoding="utf-8"
     )
 
@@ -1480,140 +1411,7 @@ def figure_11(input_dir: Path, output_dir: Path, report_dir: Path) -> None:
     axes[2].legend(frameon=False, fontsize=6.7, loc="upper right")
     panel(axes[2], "B2", x=-0.25)
     despine(axes[2])
-    save_figure(fig, output_dir, "Fig_novelty_2panel")
-
-
-def figure_12(input_dir: Path, output_dir: Path, report_dir: Path) -> None:
-    g = pd.read_csv(input_dir / "gnn_stability_per_subject_derived.csv")
-    deltas = np.arange(-3, 13)
-    rel_rows = []
-    for delta in deltas:
-        values = []
-        for _, row in g.iterrows():
-            k = int(row["reliable_k"] + delta)
-            if 1 <= k <= 30:
-                value = row[f"instab_edge_lip_k{k}"]
-                if np.isfinite(value):
-                    values.append(float(value))
-        arr = np.asarray(values)
-        rel_rows.append(
-            {
-                "delta_k": int(delta),
-                "n": int(len(arr)),
-                "median": float(np.median(arr)),
-                "q1": float(np.quantile(arr, 0.25)),
-                "q3": float(np.quantile(arr, 0.75)),
-            }
-        )
-    rel = pd.DataFrame(rel_rows)
-    rel.to_csv(
-        report_dir / "FIGURE12_GNN_RELATIVE_ALIGNMENT_20260729.csv", index=False
-    )
-    ratio = (
-        g["instab_edge_sharp_full"].to_numpy()
-        / g["instab_edge_lip_full"].to_numpy()
-    )
-    ratio = ratio[np.isfinite(ratio) & (ratio > 0)]
-    ratio_med, ratio_lo, ratio_hi = bootstrap_ci(
-        ratio, "median", seed=SEED + 12
-    )
-    summary = {
-        "compiled_figure": 12,
-        "audit_content_mapping": "GNN appendix instructions supplied as Figure 11",
-        "n_participants": int(len(g)),
-        "relative_alignment_range": [int(deltas.min()), int(deltas.max())],
-        "ratio_definition": "non-Lipschitz full-rank instability / integral-Lipschitz full-rank instability",
-        "ratio_n": int(len(ratio)),
-        "ratio_median": ratio_med,
-        "ratio_bootstrap95": [ratio_lo, ratio_hi],
-    }
-    (report_dir / "FIGURE12_GNN_SUMMARY_20260729.json").write_text(
-        json.dumps(summary, indent=2), encoding="utf-8"
-    )
-
-    fig, axes = plt.subplots(1, 2, figsize=(7.16, 2.9))
-    fig.subplots_adjust(
-        left=0.08, right=0.985, bottom=0.23, top=0.83, wspace=0.34
-    )
-    axes[0].plot(
-        rel["delta_k"],
-        rel["median"],
-        color=BLUE,
-        marker="o",
-        markersize=3.5,
-        linewidth=1.4,
-        label="median instability",
-    )
-    axes[0].fill_between(
-        rel["delta_k"].to_numpy(),
-        rel["q1"].to_numpy(),
-        rel["q3"].to_numpy(),
-        color=BLUE,
-        alpha=0.18,
-        label="IQR",
-    )
-    axes[0].axvline(
-        0,
-        color=ORANGE,
-        linestyle="--",
-        linewidth=1.1,
-        label="$k=K_{corr}$",
-    )
-    axes[0].set_xlabel("participant-relative retained modes, $k-K_{corr}$")
-    axes[0].set_ylabel("representation instability")
-    axes[0].set_title("Instability around the corrected boundary")
-    axes[0].legend(frameon=False, fontsize=7.0, loc="upper left")
-    panel(axes[0], "A")
-    despine(axes[0])
-
-    rng = np.random.default_rng(SEED + 121)
-    shown = rng.choice(ratio, size=min(300, len(ratio)), replace=False)
-    axes[1].scatter(
-        rng.uniform(0.88, 1.12, len(shown)),
-        shown,
-        s=6,
-        color=GREY,
-        alpha=0.24,
-        edgecolors="none",
-    )
-    bp = axes[1].boxplot(
-        [ratio],
-        positions=[1],
-        widths=0.32,
-        patch_artist=True,
-        showfliers=False,
-        medianprops={"color": BLACK, "linewidth": 1.6},
-    )
-    bp["boxes"][0].set_facecolor(TEAL)
-    bp["boxes"][0].set_alpha(0.25)
-    bp["boxes"][0].set_edgecolor(TEAL)
-    axes[1].errorbar(
-        [1.28],
-        [ratio_med],
-        yerr=[[ratio_med - ratio_lo], [ratio_hi - ratio_med]],
-        fmt="D",
-        color=ORANGE,
-        markersize=4.8,
-        capsize=3,
-        label="median ratio, bootstrap 95% CI",
-    )
-    axes[1].axhline(
-        1.0,
-        color=GREY,
-        linestyle="--",
-        linewidth=1.0,
-        label="equal instability",
-    )
-    axes[1].set_yscale("log")
-    axes[1].set_xlim(0.65, 1.48)
-    axes[1].set_xticks([1])
-    axes[1].set_xticklabels(["non-Lipschitz / integral-Lipschitz"])
-    axes[1].set_ylabel("paired instability ratio (log scale)")
-    axes[1].set_title(f"Filter instability ratio (median {ratio_med:.1f}x)")
-    axes[1].legend(frameon=False, fontsize=6.4, loc="lower right")
-    panel(axes[1], "B")
-    despine(axes[1])
-    save_figure(fig, output_dir, "Fig10_gnn_stability")
+    save_figure(fig, output_dir, "FigS1_effective_sample_size_rankwise_sensitivity")
 
 
 def main() -> None:
@@ -1622,52 +1420,79 @@ def main() -> None:
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--report-dir", type=Path)
     parser.add_argument(
+        "--protected-input-dir",
+        type=Path,
+        help=(
+            "Local directory containing participant-level figure inputs generated "
+            "under authorized data access. It is never bundled in the repository."
+        ),
+    )
+    parser.add_argument(
         "--figures",
-        default="all",
-        help="Comma-separated figure numbers (for example, 4,5,8,9) or 'all'.",
+        default="all-public",
+        help=(
+            "Comma-separated current identifiers from 1,2,3,4,5,6,7,8,9,S1,S2; "
+            "use 'all-public' for 1,2,3,6 or 'all' for every figure."
+        ),
     )
     args = parser.parse_args()
 
     root = args.project_root.resolve()
-    # Aggregates live under safe_outputs/aggregate; the older folder name is
-    # still accepted so existing working copies keep running.
-    input_dir = root / "safe_outputs" / "aggregate"
-    if not input_dir.is_dir():
-        input_dir = root / "figure_revision_inputs_20260729"
-    output_dir = (
-        args.output_dir.resolve()
-        if args.output_dir
-        else root / "PAPER_FIGURES_REVISED_20260729"
+    public_input_dir = root / "safe_outputs" / "aggregate"
+    env_protected = os.environ.get("MDD_FC_FIGURE_INPUT_DIR")
+    protected_input_dir = (
+        args.protected_input_dir.resolve()
+        if args.protected_input_dir
+        else Path(env_protected).resolve()
+        if env_protected
+        else root / "run" / "figure_inputs"
     )
-    report_dir = args.report_dir.resolve() if args.report_dir else root
+    output_dir = (
+        args.output_dir.resolve() if args.output_dir else root / "run" / "figures"
+    )
+    report_dir = (
+        args.report_dir.resolve()
+        if args.report_dir
+        else root / "run" / "figure_verification"
+    )
     output_dir.mkdir(parents=True, exist_ok=True)
     report_dir.mkdir(parents=True, exist_ok=True)
 
-    requested = (
-        set(range(1, 13))
-        if args.figures.strip().lower() == "all"
-        else {int(value.strip()) for value in args.figures.split(",")}
-    )
+    order = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "S1", "S2"]
+    selector = args.figures.strip()
+    if selector.lower() == "all-public":
+        requested = {"1", "2", "3", "6"}
+    elif selector.lower() == "all":
+        requested = set(order)
+    else:
+        requested = {value.strip().upper() for value in selector.split(",") if value.strip()}
+
     runners = {
-        1: lambda: figure_1(output_dir),
-        2: lambda: figure_2(output_dir),
-        3: lambda: figure_3(input_dir, output_dir),
-        4: lambda: figure_4(input_dir, output_dir),
-        5: lambda: figure_5(input_dir, output_dir),
-        6: lambda: figure_6(input_dir, output_dir),
-        7: lambda: figure_7(input_dir, output_dir, report_dir),
-        8: lambda: figure_8(input_dir, output_dir),
-        9: lambda: figure_9(input_dir, output_dir, report_dir),
-        10: lambda: figure_10(input_dir, output_dir, report_dir),
-        11: lambda: figure_11(input_dir, output_dir, report_dir),
-        12: lambda: figure_12(input_dir, output_dir, report_dir),
+        "1": lambda: build_figure_1(output_dir / "Fig01_framework_pipeline.pdf"),
+        "2": lambda: figure_2_mechanism(output_dir),
+        "3": lambda: figure_3_null_controls(public_input_dir, output_dir),
+        "4": lambda: draw_figure_4(protected_input_dir, output_dir),
+        "5": lambda: figure_5_count_distributions(protected_input_dir, output_dir),
+        "6": lambda: draw_figure_6(public_input_dir, output_dir),
+        "7": lambda: figure_7_scan_length(
+            protected_input_dir, output_dir, report_dir
+        ),
+        "8": lambda: figure_8_site_diagnosis(protected_input_dir, output_dir),
+        "9": lambda: figure_9_abide(protected_input_dir, output_dir, report_dir),
+        "S1": lambda: figure_s1_effective_dof_rankwise(
+            protected_input_dir, public_input_dir, output_dir, report_dir
+        ),
+        "S2": lambda: figure_s2_robustness(
+            protected_input_dir, output_dir, report_dir
+        ),
     }
     unknown = requested - set(runners)
     if unknown:
-        raise ValueError(f"Unknown figure numbers: {sorted(unknown)}")
-    for figure_number in sorted(requested):
-        runners[figure_number]()
-    print(f"saved revised figures to {output_dir}")
+        raise ValueError(f"Unknown figure identifiers: {sorted(unknown)}")
+    for identifier in order:
+        if identifier in requested:
+            runners[identifier]()
+    print(f"saved requested current-manuscript figures to {output_dir}")
 
 
 if __name__ == "__main__":

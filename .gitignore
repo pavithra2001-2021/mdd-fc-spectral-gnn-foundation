@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+.validation_packages/
+.pytest_cache/
+.venv/
+run/

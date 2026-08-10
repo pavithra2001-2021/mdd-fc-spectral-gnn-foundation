@@ -1,0 +1,4 @@
+Condition,N,Pooled_Q0.99_median_IQR,K_FWER_median_IQR
+AAL-116 non-GSR,293,4 (1),4 (1)
+AAL-116 GSR,289,6 (1),5 (1)
+Power-264 non-GSR,290,7 (1),5 (2)
