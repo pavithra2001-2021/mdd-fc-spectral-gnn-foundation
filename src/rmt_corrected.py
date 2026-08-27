@@ -126,8 +126,9 @@ def _ks_vs_mp(a, sigma2, c):
     return float(np.max(np.abs(ecdf - R.mp_cdf(a, sigma2, c))))
 
 # ----------------------------------------------------------------------------
-# Analytic cross-check: free-probability edge for spatially-white, temporally-AR(1) data
-# (correlated-sample MP, Burda/Potters-Bouchaud). Large single draw -> asymptotic edge.
+# Historical/internal development helper for a directional large-draw AR(1)
+# comparison. This helper is not a final manuscript comparator, is not called by
+# the public reproduction workflow, and produced no reported numerical result.
 # ----------------------------------------------------------------------------
 def ar1_series(T, N, rho, rng):
     e = rng.standard_normal((T, N))
@@ -139,7 +140,7 @@ def ar1_series(T, N, rho, rng):
     return x
 
 def analytic_corrected_edge(c, rho, pct=99, Nbig=1200, reps=3, seed=0):
-    """Asymptotic corrected edge from large spatially-white temporally-AR(1) draws."""
+    """Legacy internal AR(1) edge approximation; not a reported evaluation."""
     rng = np.random.default_rng(seed)
     Tbig = int(round(Nbig / c))
     vals = []

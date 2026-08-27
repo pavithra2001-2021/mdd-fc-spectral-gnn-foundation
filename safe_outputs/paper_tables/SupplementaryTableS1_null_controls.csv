@@ -1,4 +1,0 @@
-Null,Source,Naive,Corrected
-i.i.d. Gaussian,control,0,1
-AR(1) temporal,control,6,2
-AR(1) pure noise,parallel analysis,22,0

@@ -12,8 +12,8 @@ abstract: >-
   functional-connectivity matrices. Protected source data must be obtained from
   the original providers through their approved access procedures.
 type: software
-version: "1.0.1"
-date-released: 2026-08-10
+version: "1.0.2"
+date-released: 2026-08-27
 license: MIT
 repository-code: "https://github.com/pavithra2001-2021/mdd-fc-spectral-gnn-foundation"
 authors:

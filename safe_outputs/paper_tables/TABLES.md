@@ -1,8 +1,8 @@
-# Current manuscript and supplementary table mapping
+# Final manuscript and supplementary table mapping
 
-All values are aggregate and reflect the S4-excluded analysis. Site S14 is
-retained. REST-meta-MDD totals are 1,256 participants across 14 sites: 690 MDD
-and 566 controls. C190 contains 570 participants and C230 contains 686.
+All values are permitted aggregates and reflect the S4-excluded analysis. Site
+S14 is retained. REST-meta-MDD totals are 1,256 participants across 14 sites:
+690 MDD and 566 controls. C190 contains 570 participants and C230 contains 686.
 
 ## Main Table 3 - cohort summary
 
@@ -29,19 +29,9 @@ ranges. Values are median (IQR).
 | ABIDE-I, non-GSR, AAL-116 | 7 (6-8) | 6 (4-6) | 4 (3-5) | 3 (2-4) |
 | ABIDE-I, GSR, AAL-116 | 10 (9-11) | 8 (7-9) | 6 (5-7) | 5 (4-6) |
 
-## Supplementary Table S1 - null controls
+## Supplementary Table S1 - maximum-statistic comparator
 
-Source: `SupplementaryTableS1_null_controls.csv`.
-
-| Null | Source | Naive | Corrected |
-|---|---|---:|---:|
-| i.i.d. Gaussian | control | 0 | 1 |
-| AR(1) temporal | control | 6 | 2 |
-| AR(1) pure noise | parallel analysis | 22 | 0 |
-
-## Supplementary Table S2 - maximum-statistic comparator
-
-Source: `SupplementaryTableS2_maximum_statistic_comparator.csv`, derived from
+Source: `SupplementaryTableS1_maximum_statistic_comparator.csv`, derived from
 `safe_outputs/aggregate/part1_rankwise_summary.json`.
 
 | Condition | n | Pooled Q0.99 | K_FWER |
@@ -50,9 +40,9 @@ Source: `SupplementaryTableS2_maximum_statistic_comparator.csv`, derived from
 | AAL-116 GSR | 289 | 6 (1) | 5 (1) |
 | Power-264 non-GSR | 290 | 7 (1) | 5 (2) |
 
-## Supplementary Table S3 - effective sample size
+## Supplementary Table S2 - effective sample size
 
-Source: `SupplementaryTableS3_effective_sample_size_comparison.csv`, derived
+Source: `SupplementaryTableS2_effective_sample_size_comparison.csv`, derived
 from `safe_outputs/aggregate/part2_effdof_summary.json`.
 
 | Condition | n | rho | T_eff edge | T_eff xDF | nominal T |
@@ -62,18 +52,18 @@ from `safe_outputs/aggregate/part2_effdof_summary.json`.
 | AAL-116 GSR | 1,256 | 0.89 | 72 | 46 | 230 |
 | Pooled | 3,681 | 0.83 | - | - | - |
 
-## Supplementary Table S4 - scan-length sensitivity
+## Supplementary Table S3 - record-length sensitivity
 
-Source: `SupplementaryTableS4_scan_length_sensitivity.csv`.
+Source: `SupplementaryTableS3_record_length_sensitivity.csv`.
 
 | Dataset | n | Mean delta (95% CI) |
 |---|---:|---:|
 | REST-meta-MDD, C230 to 190 | 686 | -0.36 [-0.41, -0.31] |
 | ABIDE-I, truncate to 150 | 284 | -0.87 [-0.98, -0.75] |
 
-## Supplementary Table S5 - site/diagnosis variance
+## Supplementary Table S4 - site/diagnosis variance
 
-Source: `SupplementaryTableS5_site_diagnosis_variance.csv`.
+Source: `SupplementaryTableS4_site_diagnosis_variance.csv`.
 
 | Dataset | eta2 site | omega2 site | eta2 diagnosis | omega2 diagnosis | permutation p |
 |---|---:|---:|---:|---:|---:|
@@ -81,9 +71,9 @@ Source: `SupplementaryTableS5_site_diagnosis_variance.csv`.
 | ABIDE-I (non-GSR) | 0.199 | 0.184 | 0.0006 | <0 | 0.61 |
 | ABIDE-I (GSR) | 0.436 | - | 0.0012 | - | - |
 
-## Supplementary Table S6 - ABIDE directional comparison
+## Supplementary Table S5 - cross-consortium directional comparison
 
-Source: `SupplementaryTableS6_abide_directional_comparison.csv`.
+Source: `SupplementaryTableS5_abide_directional_comparison.csv`.
 
 | Finding | REST-meta-MDD | ABIDE-I |
 |---|---:|---:|
@@ -92,6 +82,10 @@ Source: `SupplementaryTableS6_abide_directional_comparison.csv`.
 | eta2 site | 0.077 | 0.199 |
 | eta2 diagnosis | 0.0071 | 0.0006 |
 | Shorter to fewer modes | yes | yes |
+
+The verified pure-noise parallel-analysis sanity check is supplementary prose,
+not a numbered table. It is stored as the permitted aggregate
+`safe_outputs/aggregate/pa_pure_noise_sanity_check.json`.
 
 `sitewise_participant_counts.csv` is an additional DUA-safe aggregate audit
 table; it is not assigned a manuscript table number.

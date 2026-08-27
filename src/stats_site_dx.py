@@ -17,7 +17,7 @@ def eff_sizes(y, g):
 
 def perm_diag_np(y, diag, site, nperm=2000):
     y=np.asarray(y,float); n=len(y)
-    d0=(np.asarray(diag)==np.unique(diag)[0]).astype(int)  # 0/1
+    d0=(np.asarray(diag)==np.unique(diag)[0]).astype(int)  # binary indicator
     sites=np.unique(site); site_idx=[np.where(np.asarray(site)==s)[0] for s in sites]
     gm=y.mean()
     def F(mask):

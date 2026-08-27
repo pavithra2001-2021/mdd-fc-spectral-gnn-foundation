@@ -1,12 +1,12 @@
-# Execution order for v1.0.1
+# Execution order for v1.0.2
 
-This workflow corresponds to the final manuscript and supplement. Site S4 is
-excluded before cohort construction because it duplicates Site S14; Site S14 is
-retained. Master seed: `20260629`.
+This workflow corresponds to the frozen final manuscript and supplement. Site
+S4 is excluded before cohort construction because it duplicates Site S14; Site
+S14 is retained. Master seed: `20260629`.
 
 Participant-level REST-meta-MDD data and derived participant-level outputs are
-not distributed. Protected-data steps must be run only after obtaining the source
-data from the original providers through their approved access procedures.
+not distributed. Governed-data steps may be run only after approved access from
+the original providers.
 
 ## 1. Environment and public smoke test
 
@@ -16,8 +16,8 @@ python tests/test_smoke.py
 ```
 
 The smoke test covers FC construction, the naive MP reference edge, Fourier
-phase randomization, the surrogate threshold, and explicit S4 exclusion/S14
-retention.
+phase randomisation, the pooled surrogate threshold, and explicit S4 exclusion
+with S14 retention.
 
 ## 2. Public synthetic analyses
 
@@ -29,8 +29,10 @@ python simulations/sim_validation.py
 python src/part3_calibration.py
 ```
 
-These produce null-control, planted-rank, surrogate-count sensitivity, and
-rank-wise sensitivity outputs from synthetic data only.
+These scripts produce synthetic null calibration, planted-rank recovery,
+surrogate-count sensitivity, and rank-wise sensitivity outputs. The reduced
+`sim_min`/`sim_signal` runs are quick validation checks; the locked Figure 4
+display values remain the verified 100-replicate results.
 
 ## 3. Figures reproducible from public material
 
@@ -39,14 +41,17 @@ python figures/regenerate_manuscript_figures.py \
   --project-root . --figures all-public
 ```
 
-This regenerates current Figures 1, 2, 3, and 6 into `run/figures/`:
+This writes current Figures 1-4 to `run/figures/`:
 
-- Figure 1: six-stage estimator and separate evaluation ribbon.
-- Figure 2: autocorrelation/noise-spectrum mechanism.
-- Figure 3: null controls and estimator comparison.
-- Figure 6: simulation calibration and planted-rank recovery.
+- Figure 1: participant-matched surrogate workflow.
+- Figure 2: temporal autocorrelation/noise-spectrum mechanism.
+- Figure 3: final single-panel estimator comparison from permitted aggregates.
+- Figure 4: synthetic calibration, planted-rank recovery, and B-stability.
 
-## 4. Protected REST-meta-MDD participant-level analysis
+The command never writes into `figures/final/` and cannot regenerate the
+withdrawn provenance-deficient Figure 3 control panels.
+
+## 4. Governed REST-meta-MDD participant-level analysis
 
 ```bash
 export MDD_FC_RESULTS_ROOT=/path/to/REST-meta-MDD/Results
@@ -56,44 +61,46 @@ python src/rmt_corrected.py
 ```
 
 The analysis enumerates source files, excludes every S4 path before cohort
-construction, verifies that S14 remains, constructs participant FC matrices, and
-writes participant-level results under `$MDD_FC_RUN_DIR`. These outputs must not
-be added to the public repository.
+construction, verifies that S14 remains, constructs participant FC matrices,
+and writes participant-level results under `$MDD_FC_RUN_DIR`. Do not add these
+outputs to the public repository.
 
-## 5. Comparators and effective-sample-size bridge
+The `analytic_corrected_edge()` helper is historical/internal only. It is not a
+final evaluated comparator and is not called by this execution order.
+
+## 5. Supported comparators and effective-sample-size bridge
 
 ```bash
 python src/part1_rankwise.py
 python src/part2_effdof.py
 ```
 
-- `part1_rankwise.py` reproduces the fixed comparator samples with S4 rows
-  removed without replacement, yielding `n=293/289/290` for AAL-116 non-GSR,
-  AAL-116 GSR, and Power-264 non-GSR.
+- `part1_rankwise.py` reproduces the maximum-statistic comparator samples with
+  S4 rows removed, yielding `n=293/289/290` for AAL-116 non-GSR, AAL-116 GSR,
+  and Power-264 non-GSR.
 - `part2_effdof.py` produces participant-level effective-sample-size results;
   only its aggregate summary is public.
 
-## 6. Site, diagnosis, scan length, robustness, and ABIDE-I
+## 6. Site, diagnosis, record length, robustness, and ABIDE-I
 
 ```bash
 python src/stats_site_dx.py
 python src/revision_verify.py
 ```
 
-These commands produce the site/diagnosis summaries, mixed-model and permutation
-checks, within-participant scan-length analyses, ABIDE-I directional comparison,
-motion sensitivity, and atlas/preprocessing robustness summaries. ABIDE-I source
-derivatives must be obtained from the Preprocessed Connectomes Project under its
-provider terms.
+These commands produce site/diagnosis summaries, mixed-model and permutation
+checks, within-participant record-length analyses, ABIDE-I directional
+comparison, motion sensitivity, and atlas/preprocessing robustness summaries.
+ABIDE-I source derivatives must be obtained from the Preprocessed Connectomes
+Project under its provider terms.
 
-## 7. Current figures requiring protected inputs
+## 7. Current figures requiring governed inputs
 
-Prepare a local directory such as `run/figure_inputs/` containing the outputs
-generated by the preceding authorized-data steps. Depending on the requested
-figures, the workflow expects:
+Prepare `run/figure_inputs/` from the preceding authorized-data steps. Depending
+on the requested figures, the workflow expects:
 
 ```text
-fig04_representative_spectrum.csv
+fig05_representative_spectrum.csv
 corrected_per_subject_AAL_nonGSR.csv
 corrected_per_subject_AAL116_GSR.csv
 corrected_per_subject_Power264_nonGSR.csv
@@ -111,37 +118,32 @@ Then run:
 python figures/regenerate_manuscript_figures.py \
   --project-root . \
   --protected-input-dir run/figure_inputs \
-  --figures 4,5,7,8,9,S1,S2
+  --figures 5,6,7,8,9,S1,S2
 ```
 
-Figure 4 and its participant-level spectrum input remain local and must not be
-redistributed. The other generated PDFs are non-identifying group-level figures;
-the authoritative DUA-safe renderings are included under `figures/final/`.
+Figure 5 and its participant-level input remain local and must not be
+redistributed. The other authoritative DUA-safe group-level renderings are
+included under `figures/final/`.
 
-## 8. Current table mapping
-
-The DUA-safe aggregate tables are already stored under
-`safe_outputs/paper_tables/`:
+## 8. Final table mapping
 
 | Current item | File |
 |---|---|
 | Main Table 3 | `MainTable3_cohort_summary.csv` |
 | Main Table 4 | `MainTable4_naive_corrected_counts.csv` |
-| Supplementary Table S1 | `SupplementaryTableS1_null_controls.csv` |
-| Supplementary Table S2 | `SupplementaryTableS2_maximum_statistic_comparator.csv` |
-| Supplementary Table S3 | `SupplementaryTableS3_effective_sample_size_comparison.csv` |
-| Supplementary Table S4 | `SupplementaryTableS4_scan_length_sensitivity.csv` |
-| Supplementary Table S5 | `SupplementaryTableS5_site_diagnosis_variance.csv` |
-| Supplementary Table S6 | `SupplementaryTableS6_abide_directional_comparison.csv` |
+| Supplementary Table S1 | `SupplementaryTableS1_maximum_statistic_comparator.csv` |
+| Supplementary Table S2 | `SupplementaryTableS2_effective_sample_size_comparison.csv` |
+| Supplementary Table S3 | `SupplementaryTableS3_record_length_sensitivity.csv` |
+| Supplementary Table S4 | `SupplementaryTableS4_site_diagnosis_variance.csv` |
+| Supplementary Table S5 | `SupplementaryTableS5_abide_directional_comparison.csv` |
 
-`safe_outputs/paper_tables/TABLES.md` records the displayed manuscript values and
-the mapping from detailed aggregate CSVs to compact manuscript rows.
+The pure-noise PA sanity check (22/0/0) is prose in Supplementary Section S2
+and is represented by a permitted aggregate JSON, not a supplementary table.
 
 ## 9. Public-release boundary
 
-Before publishing any regenerated package, exclude all participant-level tables,
-subject identifiers, representative spectrum data, ROI time series, FC matrices,
-phenotypic rows, eligibility lists, provider source files, credentials, private
-paths, backups, and manuscript drafts. Only the aggregate summaries, tables,
-source code, synthetic materials, configuration, instructions, and non-identifying
-figures in the audited release manifest are public.
+Before publishing, exclude participant rows, identifiers, representative
+spectrum data, ROI time series, FC matrices, phenotypic rows, eligibility
+lists, private S4/S14 mappings, provider source files, credentials, local paths,
+backups, manuscript drafts, caches, and hidden Git metadata. Publish only files
+listed in the audited release manifest.

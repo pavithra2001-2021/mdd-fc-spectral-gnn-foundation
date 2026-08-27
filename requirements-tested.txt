@@ -1,4 +1,4 @@
-# Exact environment used to validate release v1.0.1 on Windows x64 build 26200.8875.
+# Exact environment revalidated for release v1.0.2 on Windows x64 build 26200.8875.
 # Python 3.12.13
 charset-normalizer==3.4.9
 contourpy==1.3.3

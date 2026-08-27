@@ -1,0 +1,26 @@
+{
+  "manuscript_figure": 3,
+  "design": "final single-panel real-data estimator comparison",
+  "dataset": "REST-meta-MDD",
+  "cohort": "C190",
+  "atlas": "AAL-116",
+  "preprocessing": "non-GSR",
+  "n": 570,
+  "parallel_analysis": {
+    "surrogates_B": 100,
+    "master_seed": 20260629,
+    "threshold": "rank-matched 95th percentile",
+    "PA_iid": "i.i.d. Gaussian surrogates",
+    "PA_phase": "per-ROI Fourier phase-randomised participant records",
+    "PA_AR1": "per-ROI lag-1 autocorrelation matched and clipped to +/-0.99"
+  },
+  "estimators": [
+    {"name": "naive MP", "median": 8.0, "q1": 7.0, "q3": 8.0},
+    {"name": "PA-iid", "median": 10.0, "q1": 8.0, "q3": 11.0},
+    {"name": "PA-phase", "median": 6.0, "q1": 5.0, "q3": 7.0},
+    {"name": "PA-AR1", "median": 5.0, "q1": 4.0, "q3": 5.0},
+    {"name": "surrogate Q0.99", "median": 4.0, "q1": 3.0, "q3": 5.0}
+  ],
+  "provenance": "Subset of the verified S4-excluded pa_comparison_summary.json; no participant rows or identifiers.",
+  "scientific_analysis_rerun": false
+}

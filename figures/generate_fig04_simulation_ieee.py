@@ -1,16 +1,15 @@
 #!/usr/bin/env python3
-"""Regenerate current Figures 4 and 6 from locked display values.
+"""Regenerate final manuscript Figure 4 from locked display values.
 
 The script fixes label/legend collisions without rerunning any analysis.
-Outputs are original vector PDFs drawn with ReportLab.
+The output is an original vector PDF drawn with ReportLab. No governed
+participant-level input is read by this script.
 """
 
 from __future__ import annotations
 
 import argparse
-import csv
 import json
-import math
 from pathlib import Path
 
 from reportlab.lib.colors import HexColor, white
@@ -111,86 +110,6 @@ def errorbar(c, x, y, low, high, color, cap=3.0):
     line(c, x - cap, high, x + cap, high, color, 0.9)
 
 
-def draw_log_tick(c, x, y, exponent):
-    # Right-align the whole "10^e" label so that neither the mantissa nor the
-    # exponent can run into the tick mark or the axis spine.
-    c.setFillColor(INK)
-    label = str(exponent)
-    exp_w = pdfmetrics.stringWidth(label, REGULAR, 4.6)
-    right = x - 5.5
-    c.setFont(REGULAR, 4.6)
-    c.drawRightString(right, y + 1.4, label)
-    c.setFont(REGULAR, 6.3)
-    c.drawRightString(right - exp_w - 0.6, y - 2, "10")
-
-
-def figure4(input_dir: Path, output_dir: Path):
-    rows = []
-    with (input_dir / "fig04_representative_spectrum.csv").open(newline="", encoding="utf-8") as stream:
-        for row in csv.DictReader(stream):
-            rows.append(row)
-    ranks = [int(row["rank"]) for row in rows]
-    eig = [float(row["eigenvalue"]) for row in rows]
-    naive = float(rows[0]["naive_edge"])
-    corrected = float(rows[0]["corrected_edge99"])
-    above = [value > corrected for value in eig]
-
-    width, height = 3.46 * inch, 3.04 * inch
-    out = output_dir / "Fig04_representative_eigenspectrum.pdf"
-    c = canvas.Canvas(str(out), pagesize=(width, height), pageCompression=1)
-    c.setTitle("Representative FC eigenspectrum")
-    c.setSubject("Locked representative participant; vector redraw without analysis rerun")
-
-    left, right, bottom, top = 43, width - 8, 32, height - 48
-    plot_w, plot_h = right - left, top - bottom
-    log_min, log_max = -17.5, 2.0
-
-    def xmap(value):
-        return left + (value - 1) / (116 - 1) * plot_w
-
-    def ymap(value):
-        value = max(value, 10 ** log_min)
-        return bottom + (math.log10(value) - log_min) / (log_max - log_min) * plot_h
-
-    for exponent in [1, -2, -5, -8, -11, -14, -17]:
-        yy = bottom + (exponent - log_min) / (log_max - log_min) * plot_h
-        line(c, left, yy, right, yy, GRID, 0.35)
-        line(c, left - 3, yy, left, yy, INK, 0.65)
-        draw_log_tick(c, left, yy, exponent)
-    for tick in [1, 20, 40, 60, 80, 100, 116]:
-        xx = xmap(tick)
-        line(c, xx, bottom, xx, bottom - 3, INK, 0.65)
-        text(c, xx, bottom - 13, str(tick), 6.2, INK, REGULAR, "center")
-    line(c, left, bottom, right, bottom, INK, 0.85)
-    line(c, left, bottom, left, top, INK, 0.85)
-
-    naive_y = ymap(naive)
-    corrected_y = ymap(corrected)
-    line(c, left, naive_y, right, naive_y, ORANGE, 1.15, [4, 2])
-    line(c, left, corrected_y, right, corrected_y, TEAL, 1.15, [5, 2, 1, 2])
-
-    for rank, value, is_above in zip(ranks, eig, above):
-        marker(c, xmap(rank), ymap(value), "square" if is_above else "circle", TEAL if is_above else GREY,
-               2.0 if is_above else 1.45, is_above, GREY if not is_above else TEAL)
-
-    box_x, box_y, box_w, box_h = left, height - 41, right - left, 34
-    c.setFillColor(PALE)
-    c.setStrokeColor(GRID)
-    c.setLineWidth(0.45)
-    c.roundRect(box_x, box_y, box_w, box_h, 3, stroke=1, fill=1)
-    line(c, box_x + 7, box_y + 24, box_x + 25, box_y + 24, TEAL, 1.1, [5, 2, 1, 2])
-    text(c, box_x + 30, box_y + 21, f"Pooled Q0.99 threshold = {corrected:.2f}", 5.8, INK)
-    line(c, box_x + 7, box_y + 14, box_x + 25, box_y + 14, ORANGE, 1.1, [4, 2])
-    text(c, box_x + 30, box_y + 11, f"MP upper edge = {naive:.2f}", 5.8, INK)
-    marker(c, box_x + 16, box_y + 5, "square", TEAL, 1.8, True)
-    text(c, box_x + 30, box_y + 2, f"{sum(above)} modes above threshold", 5.8, INK)
-
-    text(c, (left + right) / 2, 6, "Eigenvalue rank", 7.0, INK, REGULAR, "center")
-    rotated_text(c, 12, (bottom + top) / 2, "Eigenvalue (log scale)", 7.0)
-    c.showPage()
-    c.save()
-
-
 def draw_linear_axes(c, x, y, w, h, xmin, xmax, ymin, ymax, xticks, yticks, xlabels=None):
     def xmap(value):
         return x + (value - xmin) / (xmax - xmin) * w
@@ -219,12 +138,17 @@ def legend_line(c, x, y, color, shape, label, dash=None):
     text(c, x + 21, y - 2.2, label, 5.8, INK)
 
 
-def figure6(input_dir: Path, output_dir: Path):
-    values = json.loads((input_dir / "fig06_locked_plot_values.json").read_text(encoding="utf-8"))
+def figure4_simulation(input_dir: Path, output_dir: Path):
+    """Draw the final three-panel simulation figure from verified aggregates."""
+    values = json.loads(
+        (input_dir / "fig04_simulation_locked_plot_values.json").read_text(
+            encoding="utf-8"
+        )
+    )
     pa, pb, pc = values["panel_a"], values["panel_b"], values["panel_c"]
 
     width, height = 7.25 * inch, 2.55 * inch
-    out = output_dir / "Fig06_simulation_calibration_rank_recovery.pdf"
+    out = output_dir / "Fig04_simulation_calibration_rank_recovery_stability.pdf"
     c = canvas.Canvas(str(out), pagesize=(width, height), pageCompression=1)
     c.setTitle("Simulation specificity, rank recovery, and surrogate-count stability")
     c.setSubject("Locked R=100 display values; vector redraw without analysis rerun")
@@ -325,8 +249,7 @@ def main():
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    figure4(args.input_dir.resolve(), args.output_dir.resolve())
-    figure6(args.input_dir.resolve(), args.output_dir.resolve())
+    figure4_simulation(args.input_dir.resolve(), args.output_dir.resolve())
 
 
 if __name__ == "__main__":

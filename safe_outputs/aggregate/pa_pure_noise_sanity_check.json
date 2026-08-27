@@ -1,0 +1,16 @@
+{
+  "supplement_location": "Section S2 prose; not a numbered supplementary table",
+  "condition": {
+    "T": 230,
+    "N": 116,
+    "rho": 0.78,
+    "data": "pure AR(1) noise"
+  },
+  "retained_components": {
+    "PA_iid": 22,
+    "PA_phase": 0,
+    "PA_AR1": 0
+  },
+  "provenance": "Verified existing PA sanity-gate artifact; distinct from withdrawn Figure 3 control panels.",
+  "scientific_analysis_rerun": false
+}
